@@ -8,3 +8,5 @@
 4. [Browser](../../web/app.js) opens the cited version, page and passage. Old versions remain accessible to their owner even after archival.
 
 Arabic PDF inputs use `pdf_text` and `arabic_line` in [parse.py](../../parse.py) before segmentation. Ambiguous lines follow the existing rejection branch. [PDF checks](../../pdf_eval.py) verify the returned page and segment.
+
+The PDF reader routes pages without text to the [offline OCR process](../../ocr_worker.py). A failed, oversized or uncertain scan follows the unreadable-document branch before indexing. The successful path stores OCR attribution per version and page. [Test](../../scan_eval.py).

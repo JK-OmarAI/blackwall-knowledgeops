@@ -37,7 +37,7 @@ The lost parcels query had no lexical match. Canonical nouns and verb inflection
 - 28 local tests cover all three loaders, citation-to-page lookup, blocked input, invalid archives, user isolation across a shared filename, oversized bodies, English and Arabic injection patterns against questions and uploads, stale version races, duplicate activation, rollback, failure isolation, restart and key rotation.
 - Injection controls include Unicode normalization, pattern rejection, plain text rendering, extractive answers and no autonomous actions. A filter can miss obfuscation or flag harmless text. Retrieved text may be erroneous or hostile. Review the cited page before acting. The model has no access to credentials or external tools.
 - Per-key SQLite files prevent cross-index search within this app. Keys are shared credentials with no per-person audit or SSO. A filesystem administrator can read both indexes. Local SQLite holds unencrypted text, versions and vectors. The browser keeps chat in memory only and each question is searched independently.
-- Limits include synchronous parsing in the server process, linear scoring, no OCR and finite representation length. The Docker memory cap and input checks reduce exposure but cannot isolate all untrusted PDFs. Keep loopback binding and use synthetic inputs. For a real deployment require identity management, hardened parsing workers, encryption, retention, rate limits and a larger independently labelled evaluation.
+- Limits include text parsing in the server process, linear scoring, limited scan recognition and finite representation length. The Docker memory cap and input checks reduce exposure but cannot isolate all untrusted PDFs. Keep loopback binding and use synthetic inputs. For a real deployment require identity management, hardened parsing workers, encryption, retention, rate limits and a larger independently labelled evaluation.
 - For a bad revision reactivate the prior version. For infrastructure recovery stop writes and snapshot the entire data volume, including SQLite sidecars. Restore with the matching revision into a separate location and check both identities and page references. Reindex before changing encoder weights. No live deployment, physical phone test or customer data.
 
 ## PDF evaluation
@@ -57,4 +57,23 @@ The [runner](../pdf_eval.py) submits actual [PDF files](../evaluation/pdf) to th
 
 The old parser reversed some digits and split words in visual RTL text. The current path uses pypdf layout lines, detects positional forms, keeps identifiers and times intact and expands ligatures. Ambiguous direction fails closed. Contact fields, entity qualifiers and event boundaries help distinguish similar passages. A missed English end time in the follow-up motivated normalizing the short verb form. The refusal thresholds can still reject paraphrases.
 
-The synthetic PDFs were printed with Chromium using [Cairo](../evaluation/Cairo-OFL.txt) on a single-column layout. The 54 pages were rendered with Poppler for visual inspection. No OCR, arbitrary reading order, multi-column or table support is inferred. Archive and re-upload previously indexed PDFs after upgrading. Old active digests replay their original results.
+The synthetic PDFs were printed with Chromium using [Cairo](../evaluation/Cairo-OFL.txt) on a single-column layout. The 54 pages were rendered with Poppler for visual inspection. This text-layer test does not establish OCR, arbitrary reading order, multi-column or table support is inferred. Archive and re-upload previously indexed PDFs after upgrading. Old active digests replay their original results.
+
+## Local OCR
+
+Run `python scripts/model.py` during installation, then `python scan_eval.py --check` offline. English and Arabic trained data come from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec) under Apache-2.0. The isolated [worker](../ocr_worker.py) uses PDFium, Pillow and Tesseract. Pages go through pipes. The child receives a restricted environment and has a 45-second wall timeout, raster size limit and an eight-page scan budget. Linux adds CPU and address-space limits. This is process separation, not a security sandbox. A PDF can contain misleading native text over an image. Only pages without extracted text trigger OCR. Keep a trusted copy of each source.
+
+One failed page rejects the revision. This includes blank pages, uncertain recognition, suspicious symbols and Arabic recognized alongside digits or Latin characters. A single-line retry uses a tight crop only for a continuous text band. No human transcription is substituted. Hits include an OCR flag and citations prompt comparison with the original. Recognition and injection checks can still miss errors. Never rely on this feature alone for amounts, dates or identifiers.
+
+### Measured scan cases
+
+[Image-only PDFs and expected text](../evaluation/scans) · [Per-file results](scan-results.json). These are synthetic grayscale JPEG scans printed from browser-rendered text, with one short line per page. The evaluator checks for absence of a text layer, uploads through the real API, reads back indexed text, tests duplicate handling and compares answers and physical page references. Character edits use Levenshtein distance against whitespace-normalized indexed passages. Tests require exact passage and answer matches, correct top results and correct abstention.
+
+| Language | Exact pages | Exact cited answers | Correct refusals |
+|---|---:|---:|---:|
+| Arabic | 14/14 | 14/14 | 8/8 |
+| English | 14/14 | 14/14 | 8/8 |
+
+Calibration included an Arabic word misread with an angle bracket on campus page 2. The release rejects such a reading and retries eligible isolated lines. The first six files informed changes. Only clinic.pdf and cinema.pdf were generated after that change, with two supported queries and one unsupported query per language. The other six are regression evidence. The small controlled set does not estimate performance on real scans.
+
+Separate stress inputs are outside those totals. The three-page scan-nature.pdf includes Arabic-Indic times that were misread during development. Its revision is rejected for review. The English scan-planets.pdf exercises multi-line text and mixed native/scan page ordering. Portrait forms, tables, blur, skew and handwriting need separate evaluation.

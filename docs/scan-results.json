@@ -1,0 +1,90 @@
+{
+  "warehouse.pdf": {
+    "pages": 6,
+    "exact_pages": 6,
+    "edits": 0,
+    "characters": 178,
+    "top1": 6,
+    "cited_page": 6,
+    "exact_answers": 6,
+    "unsupported": 3,
+    "abstained": 3
+  },
+  "terminal.pdf": {
+    "pages": 6,
+    "exact_pages": 6,
+    "edits": 0,
+    "characters": 231,
+    "top1": 6,
+    "cited_page": 6,
+    "exact_answers": 6,
+    "unsupported": 3,
+    "abstained": 3
+  },
+  "orchard.pdf": {
+    "pages": 3,
+    "exact_pages": 3,
+    "edits": 0,
+    "characters": 86,
+    "top1": 3,
+    "cited_page": 3,
+    "exact_answers": 3,
+    "unsupported": 2,
+    "abstained": 2
+  },
+  "crafts.pdf": {
+    "pages": 3,
+    "exact_pages": 3,
+    "edits": 0,
+    "characters": 123,
+    "top1": 3,
+    "cited_page": 3,
+    "exact_answers": 3,
+    "unsupported": 2,
+    "abstained": 2
+  },
+  "campus.pdf": {
+    "pages": 3,
+    "exact_pages": 3,
+    "edits": 0,
+    "characters": 87,
+    "top1": 3,
+    "cited_page": 3,
+    "exact_answers": 3,
+    "unsupported": 2,
+    "abstained": 2
+  },
+  "harbor.pdf": {
+    "pages": 3,
+    "exact_pages": 3,
+    "edits": 0,
+    "characters": 119,
+    "top1": 3,
+    "cited_page": 3,
+    "exact_answers": 3,
+    "unsupported": 2,
+    "abstained": 2
+  },
+  "clinic.pdf": {
+    "pages": 2,
+    "exact_pages": 2,
+    "edits": 0,
+    "characters": 62,
+    "top1": 2,
+    "cited_page": 2,
+    "exact_answers": 2,
+    "unsupported": 1,
+    "abstained": 1
+  },
+  "cinema.pdf": {
+    "pages": 2,
+    "exact_pages": 2,
+    "edits": 0,
+    "characters": 74,
+    "top1": 2,
+    "cited_page": 2,
+    "exact_answers": 2,
+    "unsupported": 1,
+    "abstained": 1
+  }
+}

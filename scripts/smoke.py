@@ -36,3 +36,9 @@ request(
 assert request("ask", {"question": "متى يفتح مكتب الدعم؟"})["answer"] == text
 assert request("ask", {"question": "متى يغلق مكتب الدعم؟"})["answer"] is None
 print("Arabic inference and abstention passed")
+
+request("sources", dict(expected=0, **upload(Path("evaluation/scans/clinic.pdf"))))
+scan = request("ask", {"question": "أين يقع مكتب الاستقبال؟"})
+assert scan["citation"]["ocr"] and scan["citation"]["page"] == 1
+assert scan["answer"] == "يقع مكتب الاستقبال قرب المدخل."
+print("Offline OCR citation passed")

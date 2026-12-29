@@ -30,7 +30,21 @@ ARABIC = {
 }
 
 
+TESS = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+LANGUAGES = {
+    "ara.traineddata": (
+        "ab9d157d8e38ca00e7e39c7d5363a5239e053f5b0dbdb3167dde9d8124335896",
+        12603724,
+    ),
+    "eng.traineddata": (
+        "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+        15400601,
+    ),
+}
+
+
 def verify(fetch=False):
+    verify_files(TESS, LANGUAGES, "", fetch)
     for url, files, prefix in ((MINILM, FILES, ""), (E5, ARABIC, "ar-")):
         verify_files(url, files, prefix, fetch)
 

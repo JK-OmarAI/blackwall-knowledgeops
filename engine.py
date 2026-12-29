@@ -237,6 +237,7 @@ def search(question, rows, mode="hybrid"):
         hits.append(
             dict(
                 source=row["name"],
+                ocr=bool(row["ocr"]) if "ocr" in row.keys() else False,
                 version=row["version"],
                 page=row["page"],
                 section=row["position"],

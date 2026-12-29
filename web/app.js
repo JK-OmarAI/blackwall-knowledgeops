@@ -85,7 +85,7 @@ function manage(name,versions,current){
   box.append(line)
  }
 }
-function label(h){return h.source+' · p. '+h.page+' · v'+h.version}
+function label(h){return h.source+' · p. '+h.page+' · v'+h.version+(h.ocr?' · OCR · verify original':'')}
 async function evidence(h){
  const lines=await api('page?'+new URLSearchParams({name:h.source,version:h.version,page:h.page}));
  const box=dialog('Indexed page');

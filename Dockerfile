@@ -6,7 +6,7 @@ COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt && python -m pip check
 COPY scripts/model.py scripts/model.py
 RUN python scripts/model.py && chgrp desk model model/* && chmod 0550 model && chmod 0440 model/*
-COPY main.py guard.py engine.py parse.py ./
+COPY main.py guard.py engine.py parse.py ocr_worker.py ./
 COPY web/ web/
 USER 10001:10001
 RUN python -c "from scripts.model import verify; verify()"

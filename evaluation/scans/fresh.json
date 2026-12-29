@@ -1,0 +1,12 @@
+{
+ "ar":{"name":"orchard.pdf","rows":[
+ ["يقع مخزن البذور قرب الحديقة.","أين يقع مخزن البذور؟"],
+ ["يراجع مدير المزرعة عقود التوريد.","من يراجع عقود التوريد؟"],
+ ["تصل شحنة التفاح يوم السبت.","متى تصل شحنة التفاح؟"]],
+ "negative":["ما سعر شحنة التفاح؟","ما رقم هاتف مدير المزرعة؟"]},
+ "en":{"name":"crafts.pdf","rows":[
+ ["The pottery workshop starts at 10:15.","When does the pottery workshop start?"],
+ ["The studio manager reviews membership forms.","Who reviews membership forms?"],
+ ["The exhibition hall is near the cafeteria.","Where is the exhibition hall?"]],
+ "negative":["How many chairs are in the exhibition hall?","How much does the pottery workshop cost?"]}
+}

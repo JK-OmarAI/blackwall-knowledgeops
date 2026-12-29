@@ -1,0 +1,4 @@
+{
+"ar":{"name":"clinic.pdf","rows":[["يقع مكتب الاستقبال قرب المدخل.","أين يقع مكتب الاستقبال؟"],["يراجع مدير المركز طلبات الصيانة.","من يراجع طلبات الصيانة؟"]],"negative":["ما رقم هاتف مدير المركز؟"]},
+"en":{"name":"cinema.pdf","rows":[["The cinema office is near the fountain.","Where is the cinema office?"],["The film screening starts at 18:30.","When does the film screening start?"]],"negative":["How much does the film screening cost?"]}
+}

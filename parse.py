@@ -1,9 +1,14 @@
 """One file per version. DOCX manual page breaks and TXT form feeds define logical pages."""
 
 import io
+import json
+import os
 import re
+import subprocess
+import sys
 import unicodedata
 import zipfile
+from pathlib import Path
 
 from defusedxml import ElementTree as ET
 from pypdf import PdfReader
@@ -74,7 +79,51 @@ def pdf_text(page):
     return "\n".join(arabic_line(line) for line in layout.splitlines())
 
 
-def read(name, data):
+class ScanReview(ValueError):
+    """A whole revision must be reviewed when any scanned page is uncertain."""
+
+
+def recognize(data, indexes, count):
+    if len(indexes) > 8:
+        raise ScanReview
+    worker = Path(__file__).resolve().with_name("ocr_worker.py")
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LANG"}
+    }
+    env["OMP_THREAD_LIMIT"] = "1"
+    options = {}
+    if os.name == "nt":
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = subprocess.SW_HIDE
+        options.update(creationflags=subprocess.CREATE_NO_WINDOW, startupinfo=startup)
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(worker), json.dumps(indexes), str(count)],
+            cwd=worker.parent,
+            env=env,
+            input=data,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=True,
+            timeout=45,
+            **options,
+        )
+        texts = json.loads(proc.stdout)
+        if (
+            not isinstance(texts, list)
+            or len(texts) != len(indexes)
+            or not all(isinstance(s, str) and s.strip() for s in texts)
+        ):
+            raise ScanReview
+        return texts
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise ScanReview from exc
+
+
+def read(name, data, *, scanned=None):
     ext = name.rsplit(".", 1)[1].lower()
     stream = io.BytesIO(data)
     if ext == "pdf" and data.startswith(b"%PDF-"):
@@ -82,6 +131,12 @@ def read(name, data):
         if pdf.is_encrypted or len(pdf.pages) > 60:
             raise ValueError
         pages = [pdf_text(page) for page in pdf.pages]
+        missing = [i for i, text in enumerate(pages) if not text.strip()]
+        if missing:
+            for i, text in zip(missing, recognize(data, missing, len(pages)), strict=True):
+                pages[i] = text
+                if scanned is not None:
+                    scanned.append(i + 1)
     elif ext == "txt":
         pages = data.decode("utf-8-sig").split("\f")
     elif ext == "docx":

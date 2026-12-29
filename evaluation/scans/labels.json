@@ -1,0 +1,18 @@
+{
+ "ar":{"name":"warehouse.pdf","rows":[
+ ["يقع مستودع الورق بجوار الميناء.","أين يقع مستودع الورق؟"],
+ ["يتولى مدير المخزن مراجعة الطلبات.","من يتولى مراجعة الطلبات؟"],
+ ["تصل شحنة القماش يوم الخميس.","متى تصل شحنة القماش؟"],
+ ["يقع مكتب التسجيل قرب المصعد.","أين يقع مكتب التسجيل؟"],
+ ["يعتمد مشرف النقل تصاريح المرور.","من يعتمد تصاريح المرور؟"],
+ ["تبدأ دورة السلامة يوم الأحد.","متى تبدأ دورة السلامة؟"]],
+ "negative":["كم عدد موظفي مستودع الورق؟","ما رسوم دورة السلامة؟","ما رقم هاتف مدير المخزن؟"]},
+ "en":{"name":"terminal.pdf","rows":[
+ ["The luggage desk is next to the west entrance.","Where is the luggage desk?"],
+ ["The shift manager approves parking permits.","Who approves parking permits?"],
+ ["The airport shuttle departs at 07:45.","When does the airport shuttle depart?"],
+ ["The visitor lounge contains 32 chairs.","How many chairs are in the visitor lounge?"],
+ ["A locker rental costs 12 dollars.","How much does a locker rental cost?"],
+ ["The station tour lasts 35 minutes.","How long does the station tour last?"]],
+ "negative":["What is the price of the station tour?","How many parking permits are available?","What is the shift manager phone number?"]}
+}

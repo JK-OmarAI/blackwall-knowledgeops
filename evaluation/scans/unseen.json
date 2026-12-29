@@ -1,0 +1,12 @@
+{
+ "ar":{"name":"campus.pdf","rows":[
+ ["يقع مكتب القبول قرب المكتبة.","أين يقع مكتب القبول؟"],
+ ["يراجع مدير المعهد طلبات التسجيل.","من يراجع طلبات التسجيل؟"],
+ ["تبدأ ورشة الرسم يوم الخميس.","متى تبدأ ورشة الرسم؟"]],
+ "negative":["ما رقم هاتف مدير المعهد؟","ما رسوم ورشة الرسم؟"]},
+ "en":{"name":"harbor.pdf","rows":[
+ ["The ferry ticket costs 18 dollars.","What is the price of the ferry ticket?"],
+ ["The dock supervisor reviews safety reports.","Who reviews safety reports?"],
+ ["The harbor office is near the clock tower.","Where is the harbor office?"]],
+ "negative":["How many chairs are in the harbor office?","What is the dock supervisor phone number?"]}
+}

@@ -10,7 +10,7 @@ from pydantic import Field
 
 import engine
 import guard
-from parse import read
+from parse import ScanReview, read
 
 WRITER = threading.BoundedSemaphore(2)
 
@@ -41,6 +41,8 @@ async def startup(app):
               name TEXT COLLATE NOCASE, version INTEGER, hash TEXT, pages INTEGER, count INTEGER,
               active INTEGER, created TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(name,version));
             CREATE UNIQUE INDEX IF NOT EXISTS one_live ON versions(name) WHERE active=1;
+            CREATE TABLE IF NOT EXISTS scanned_pages(
+              name TEXT COLLATE NOCASE, version INTEGER, page INTEGER, PRIMARY KEY(name,version,page));
             CREATE TABLE IF NOT EXISTS chunks(
               name TEXT COLLATE NOCASE, version INTEGER, position INTEGER, page INTEGER, text TEXT,
               vector BLOB, PRIMARY KEY(name,version,position));
@@ -97,7 +99,12 @@ def index(body: Source, request: Request):
         raise HTTPException(429, "Index busy")
     try:
         try:
-            pages, parts = read(name, raw)
+            scanned = []
+            pages, parts = read(name, raw, scanned=scanned)
+        except ScanReview:
+            raise HTTPException(
+                422, "Scan requires manual review or fewer pages. Index unchanged."
+            ) from None
         except Exception:
             raise HTTPException(422, "Unsupported, oversized or unreadable source") from None
         if engine.suspicious(name + " " + " ".join(t for _, t in parts)):
@@ -120,6 +127,9 @@ def index(body: Source, request: Request):
             c.execute(
                 "INSERT INTO versions(name,version,hash,pages,count,active) VALUES (?,?,?,?,?,1)",
                 (name, rev, digest, pages, len(parts)),
+            )
+            c.executemany(
+                "INSERT INTO scanned_pages VALUES(?,?,?)", [(name, rev, no) for no in scanned]
             )
             c.executemany(
                 "INSERT INTO chunks VALUES(?,?,?,?,?,?)",
@@ -179,7 +189,8 @@ def page(request: Request, name: str, version: int, page: int):
 def retrieve(user, question, mode="hybrid"):
     with db(user) as c:
         rows = c.execute(
-            "SELECT chunks.* FROM chunks JOIN versions USING(name,version) WHERE active=1 ORDER BY name,position"
+            """SELECT chunks.*,s.page IS NOT NULL AS ocr FROM chunks JOIN versions USING(name,version)
+            LEFT JOIN scanned_pages s USING(name,version,page) WHERE active=1 ORDER BY name,position"""
         ).fetchall()
     try:
         return engine.search(question, rows, mode)
