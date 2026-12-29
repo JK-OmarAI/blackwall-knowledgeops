@@ -220,3 +220,36 @@ def test_arabic_injection(client, attack):
     assert suspicious(attack)
     assert upload(client, "source.txt", attack.encode()).status_code == 422
     assert ask(client, attack)["hits"] == []
+
+
+def test_pdf_arabic_revision(client):
+    raw = Path("evaluation/pdf/ports.pdf").read_bytes()
+    assert upload(client, "بوابة.pdf", raw).status_code == 200
+    q = "متى تفتح بوابة الشحن؟"
+    answer = ask(client, q)
+    assert "٠٧:٤٥" in answer["answer"]
+    assert answer["citation"]["page"] == 1
+    assert "B-42" in ask(client, "ما رمز رصيف التصدير؟")["answer"]
+    assert not ask(client, q, headers=client.other)["hits"]
+    assert upload(client, "بوابة.pdf", b"%PDF-corrupt", 1).status_code == 422
+    assert ask(client, q)["answer"] == answer["answer"]
+
+
+def test_uncertain_arabic_direction():
+    from parse import arabic_line
+
+    with pytest.raises(ValueError):
+        arabic_line("موعد التسليم ١٦:٣٠")
+    assert arabic_line("Ref AC-14") == "Ref AC-14"
+
+
+def test_blank_pdf(client):
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+
+    out = BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(width=300, height=200)
+    writer.write(out)
+    assert upload(client, "blank.pdf", out.getvalue()).status_code == 422

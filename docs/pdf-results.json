@@ -1,0 +1,237 @@
+{
+  "initial": {
+    "expanded-ar": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 33,
+      "correct": 33,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [
+        [
+          "ما مدة حجز الموعد؟",
+          null
+        ],
+        [
+          "من يتولى مراجعة الفواتير؟",
+          null
+        ],
+        [
+          "ما رمز وحدة التبريد؟",
+          null
+        ]
+      ],
+      "false_answers": []
+    },
+    "expanded-en": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 11,
+      "misses": [],
+      "false_answers": [
+        "What is the safety team phone number?",
+        "When does the passenger gate open?",
+        "What is the festival screening end time?",
+        "When does the pear harvest start?",
+        "When does equipment testing start?",
+        "What is the phone number of the quality engineer?",
+        "What is the return ticket price?"
+      ]
+    }
+  },
+  "after_intent_guard": {
+    "expanded-ar": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [],
+      "false_answers": []
+    },
+    "expanded-en": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 35,
+      "correct": 35,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [
+        [
+          "When does equipment testing end?",
+          null
+        ]
+      ],
+      "false_answers": []
+    }
+  },
+  "first_followup": {
+    "blind-ar": {
+      "files": 2,
+      "pages": 6,
+      "exact_passages": 12,
+      "supported": 12,
+      "top1": 12,
+      "top3": 12,
+      "answered": 12,
+      "correct": 12,
+      "unsupported": 6,
+      "abstained": 6,
+      "misses": [],
+      "false_answers": []
+    },
+    "blind-en": {
+      "files": 2,
+      "pages": 6,
+      "exact_passages": 12,
+      "supported": 12,
+      "top1": 12,
+      "top3": 12,
+      "answered": 11,
+      "correct": 11,
+      "unsupported": 6,
+      "abstained": 6,
+      "misses": [
+        [
+          "When does the studio tour end?",
+          null
+        ]
+      ],
+      "false_answers": []
+    },
+    "expanded-ar": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [],
+      "false_answers": []
+    },
+    "expanded-en": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [],
+      "false_answers": []
+    }
+  },
+  "final": {
+    "blind-ar": {
+      "files": 2,
+      "pages": 6,
+      "exact_passages": 12,
+      "supported": 12,
+      "top1": 12,
+      "top3": 12,
+      "answered": 12,
+      "correct": 12,
+      "unsupported": 6,
+      "abstained": 6,
+      "misses": [],
+      "false_answers": []
+    },
+    "blind-en": {
+      "files": 2,
+      "pages": 6,
+      "exact_passages": 12,
+      "supported": 12,
+      "top1": 12,
+      "top3": 12,
+      "answered": 12,
+      "correct": 12,
+      "unsupported": 6,
+      "abstained": 6,
+      "misses": [],
+      "false_answers": []
+    },
+    "confirm-ar": {
+      "files": 1,
+      "pages": 3,
+      "exact_passages": 6,
+      "supported": 6,
+      "top1": 6,
+      "top3": 6,
+      "answered": 6,
+      "correct": 6,
+      "unsupported": 3,
+      "abstained": 3,
+      "misses": [],
+      "false_answers": []
+    },
+    "confirm-en": {
+      "files": 1,
+      "pages": 3,
+      "exact_passages": 6,
+      "supported": 6,
+      "top1": 6,
+      "top3": 6,
+      "answered": 6,
+      "correct": 6,
+      "unsupported": 3,
+      "abstained": 3,
+      "misses": [],
+      "false_answers": []
+    },
+    "expanded-ar": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [],
+      "false_answers": []
+    },
+    "expanded-en": {
+      "files": 6,
+      "pages": 18,
+      "exact_passages": 36,
+      "supported": 36,
+      "top1": 36,
+      "top3": 36,
+      "answered": 36,
+      "correct": 36,
+      "unsupported": 18,
+      "abstained": 18,
+      "misses": [],
+      "false_answers": []
+    }
+  }
+}

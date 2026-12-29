@@ -1,0 +1,114 @@
+{
+  "sources": {
+    "lakes.pdf": [
+      [
+        "The kayak shop opens at 08:35.",
+        "The lighthouse tour lasts 45 minutes."
+      ],
+      [
+        "The waterfront office is near the bridge.",
+        "The park ranger approves photography permits."
+      ],
+      [
+        "The entry fee is 65 euros.",
+        "The shuttle runs every Wednesday."
+      ]
+    ],
+    "arts.pdf": [
+      [
+        "The studio tour starts at 10:15.",
+        "The studio tour ends at 11:45."
+      ],
+      [
+        "The attendance certificate costs 35 dollars.",
+        "The program coordinator collects registration forms."
+      ],
+      [
+        "The sculpture room contains 18 tables.",
+        "The measurement device code is Q-91."
+      ]
+    ]
+  },
+  "questions": [
+    [
+      "When does the kayak shop open?",
+      "lakes.pdf",
+      1,
+      0
+    ],
+    [
+      "How long does the lighthouse tour last?",
+      "lakes.pdf",
+      1,
+      1
+    ],
+    [
+      "Where is the waterfront office?",
+      "lakes.pdf",
+      2,
+      0
+    ],
+    [
+      "Who approves photography permits?",
+      "lakes.pdf",
+      2,
+      1
+    ],
+    [
+      "How much is the entry fee?",
+      "lakes.pdf",
+      3,
+      0
+    ],
+    [
+      "When does the shuttle run?",
+      "lakes.pdf",
+      3,
+      1
+    ],
+    [
+      "When does the studio tour start?",
+      "arts.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the studio tour end?",
+      "arts.pdf",
+      1,
+      1
+    ],
+    [
+      "What is the cost of the attendance certificate?",
+      "arts.pdf",
+      2,
+      0
+    ],
+    [
+      "Who collects registration forms?",
+      "arts.pdf",
+      2,
+      1
+    ],
+    [
+      "How many tables are in the sculpture room?",
+      "arts.pdf",
+      3,
+      0
+    ],
+    [
+      "What is the measurement device code?",
+      "arts.pdf",
+      3,
+      1
+    ]
+  ],
+  "unsupported": [
+    "When does the kayak shop close?",
+    "What is the photography permit price?",
+    "What is the waterfront office phone number?",
+    "How much does the measurement device cost?",
+    "How many laptops are in the sculpture room?",
+    "Who cleans the planetarium?"
+  ]
+}

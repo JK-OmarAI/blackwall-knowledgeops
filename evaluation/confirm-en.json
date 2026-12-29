@@ -1,0 +1,61 @@
+{
+  "sources": {
+    "planets.pdf": [
+      [
+        "The astronomy lecture starts at 13:20.",
+        "The astronomy lecture ends at 14:35."
+      ],
+      [
+        "The telescope lab is across from the lobby.",
+        "The curator reviews telescope bookings."
+      ],
+      [
+        "The lunar exhibit costs 36 dollars.",
+        "The viewing session lasts 25 minutes."
+      ]
+    ]
+  },
+  "questions": [
+    [
+      "When does the astronomy lecture start?",
+      "planets.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the astronomy lecture end?",
+      "planets.pdf",
+      1,
+      1
+    ],
+    [
+      "Where is the telescope lab?",
+      "planets.pdf",
+      2,
+      0
+    ],
+    [
+      "Who reviews telescope bookings?",
+      "planets.pdf",
+      2,
+      1
+    ],
+    [
+      "What is the price of the lunar exhibit?",
+      "planets.pdf",
+      3,
+      0
+    ],
+    [
+      "How long does the viewing session last?",
+      "planets.pdf",
+      3,
+      1
+    ]
+  ],
+  "unsupported": [
+    "When does the chemistry lecture start?",
+    "How many chairs are in the telescope lab?",
+    "What is the curator phone number?"
+  ]
+}

@@ -118,13 +118,17 @@ def words(text):
         if AR.search(w):
             if len(w) > 4:
                 w = w.removeprefix("ال")
+            if w == "تتولي":
+                w = "يتولي"
         else:
             if len(w) > 4 and not w.endswith("ss"):
                 w = w.removesuffix("s")
             if w.endswith("ated"):
                 w = w[:-1]
             # Canonical nouns provide a second anchor for action paraphrases.
-            w = {"package": "parcel", "employee": "staff", "customer": "client"}.get(w, w)
+            w = {"ends": "end", "package": "parcel", "employee": "staff", "customer": "client"}.get(
+                w, w
+            )
         tokens.append(w)
     return tokens
 
@@ -136,8 +140,10 @@ def arabic_support(question, text, tokens, overlap, score):
         return False
     if re.search(r"(?:سعر|تكلفة|رسوم|مبلغ|ثمن)", q):
         return bool(re.search(r"(?:دولار|ريال|جنيه|درهم|يورو|مجانا|مجاني|[$€])", passage))
-    if re.search(r"رقم|هاتف|بريد", q) and not ({"رقم", "هاتف", "بريد"} & overlap):
+    if ({"رقم", "هاتف", "بريد"} & set(tokens)) - overlap:
         return False
+    if "مدة" in q or "يستغرق" in q:
+        return bool(re.search(r"دقيق|ساع|يوم|ايام|شهر|اشهر|اسبوع", passage))
     if re.search(r"متي|موعد|وقت|ساعة", q):
         return bool(
             re.search(
@@ -145,8 +151,6 @@ def arabic_support(question, text, tokens, overlap, score):
                 passage,
             )
         )
-    if "مدة" in q or "يستغرق" in q:
-        return bool(re.search(r"دقيق|ساع|يوم|ايام|شهر|اشهر|اسبوع", passage))
     unit = re.search(r"(?:\bكم|\bعدد)\s+(?:عدد\s+)?([ء-ي]+)", q)
     if unit:
         counted = re.findall(r"\d+\s+([ء-ي]+)", passage)
@@ -168,6 +172,36 @@ def bm25(query, documents):
             score += idf * tf * 2.5 / (tf + 1.5 * (0.25 + 0.75 * len(doc) / avg))
         result.append(score)
     return np.array(result)
+
+
+def english_support(tokens, passage):
+    """Require a matching contact field, event boundary and entity qualifiers."""
+    query = set(tokens)
+    evidence = set(words(passage))
+    if query & {"phone", "telephone", "email", "fax"} and not re.search(
+        r"@|\+?\d[\d ()-]{5,}\d", passage
+    ):
+        return False
+    events = (
+        {"open", "opening"},
+        {"close", "closing"},
+        {"begin", "start", "starting"},
+        {"end", "ends", "ending", "until", "finish"},
+    )
+    for group in events:
+        if query & group and not evidence & group:
+            return False
+    if query & ({"price", "cost", "fee", "charge"} | set().union(*events)):
+        # Near-identical headings can refer to distinct routes, products or rooms.
+        extras = (
+            query
+            - evidence
+            - set().union(*events)
+            - {"time", "much", "service", "price", "cost", "fee", "charge", "amount"}
+        )
+        if extras:
+            return False
+    return True
 
 
 def search(question, rows, mode="hybrid"):
@@ -229,6 +263,8 @@ def search(question, rows, mode="hybrid"):
     ):
         if alternatives.intersection(tokens) and not alternatives.intersection(words(top["text"])):
             enough = False
+    if not arabic:
+        enough = enough and english_support(tokens, top["text"])
     if arabic:
         enough = arabic_support(question, top["text"], tokens, overlap, top["semantic"])
     if re.search(r"\b(how many|how much|how long|cost|price|amount|rate)\b", question, re.I):

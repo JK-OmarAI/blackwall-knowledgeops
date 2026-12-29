@@ -6,3 +6,5 @@
 2. [Read](../../parse.py) preserves PDF pages and explicit page separators. [Encoder](../../engine.py) verifies MiniLM (the English path illustrated) and multilingual E5 (Arabic) and embeds normalized text. [Index](../../main.py) checks a digest, revision and capacity inside a transaction. Unreadable files or flagged instructions do not replace the current source.
 3. [Retrieve](../../main.py) takes only active passages. [Search](../../engine.py) ranks using normalized BM25 and cosine similarity and withholds unsupported answers. A query has its own evidence snapshot.
 4. [Browser](../../web/app.js) opens the cited version, page and passage. Old versions remain accessible to their owner even after archival.
+
+Arabic PDF inputs use `pdf_text` and `arabic_line` in [parse.py](../../parse.py) before segmentation. Ambiguous lines follow the existing rejection branch. [PDF checks](../../pdf_eval.py) verify the returned page and segment.

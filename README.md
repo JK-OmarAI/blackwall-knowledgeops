@@ -31,7 +31,7 @@ Open [localhost:8190](http://127.0.0.1:8190). Unlock with `TEAM_A_KEY` from the 
 
 The tokenizer supplies up to 256 tokens per segment. Both encoders build 384-dimensional mean-pooled unit vectors. Hybrid score = 0.72 × cosine similarity + 0.28 × per-query maximum-normalized BM25. The desk returns three candidates separately from the answer. A score is not a probability. Weak similarity, missing lexical support, ambiguous ranks, unsupported numeric units and suspicious instructions can suppress an answer. [Decision logic](engine.py) is deterministic.
 
-PDF numbers are physical text-extraction pages. DOCX uses explicit manual page breaks, TXT uses form feed. An unpaginated document has one logical page. A citation identifies filename, version, page and segment. Text is whitespace-normalized. The detail panel shows the indexed text, not a facsimile. Scans require external OCR first. Long documents with dense tables, headers and wrapped paragraphs can split poorly.
+PDF numbers are physical text-extraction pages. DOCX uses explicit manual page breaks, TXT uses form feed. An unpaginated document has one logical page. A citation identifies filename, version, page and segment. Text is whitespace-normalized. The detail panel shows the indexed text, not a facsimile. Arabic PDF extraction supports a text layer with positional Arabic glyph forms. Pages with uncertain character order can be rejected. Scans require external OCR first. [PDF results and limits](docs/verification.md) · [Arabic sample](evaluation/pdf/ports.pdf). Long documents with dense tables, headers and wrapped paragraphs can split poorly.
 
 ## Workflow
 
@@ -86,6 +86,7 @@ python -m pytest -q
 python evaluate.py
 python evaluate.py confirmation.json
 python evaluate.py --check
+python pdf_eval.py --check
 ```
 
 For host operation export the generated keys in the process environment and run `python -m uvicorn main:app --host 127.0.0.1 --port 8190 --no-access-log --ws none`. The default data folder is `data/`. Use `DATA_DIR` to isolate a separate instance.

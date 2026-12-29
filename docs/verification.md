@@ -30,12 +30,31 @@ Run `python evaluate.py --check` to create a separate temporary index per set. [
 | [Fresh Arabic](../audit-ar.json) | 6/6 | 6/6 | 4/4 |
 | [Fresh English](../audit-en.json) | 6/6 | 6/6 | 4/4 |
 
-The lost parcels query had no lexical match. Canonical nouns and verb inflections restore two anchors while checking for a different parcel condition. In Arabic the first rule accepted opening hours for closing time and exception requests for leave requests. All Arabic content anchors must now match. This may over-abstain on synonyms and inflected words. The last two sets were created after the fixes. These are small, self-authored probes. English includes PDF, DOCX and TXT. Arabic uses DOCX and TXT. Arabic PDF extraction, dialect coverage and mixed-language questions are unmeasured.
+The lost parcels query had no lexical match. Canonical nouns and verb inflections restore two anchors while checking for a different parcel condition. In Arabic the first rule accepted opening hours for closing time and exception requests for leave requests. All Arabic content anchors must now match. This may over-abstain on synonyms and inflected words. The last two sets were created after the fixes. These are small, self-authored probes. English includes PDF, DOCX and TXT. Arabic uses DOCX and TXT. Arabic PDFs are evaluated separately below. Dialect and mixed-language coverage are unmeasured.
 
 ## Verification and security
 
-- 25 local tests cover all three loaders, citation-to-page lookup, blocked input, invalid archives, user isolation across a shared filename, oversized bodies, English and Arabic injection patterns against questions and uploads, stale version races, duplicate activation, rollback, failure isolation, restart and key rotation.
+- 28 local tests cover all three loaders, citation-to-page lookup, blocked input, invalid archives, user isolation across a shared filename, oversized bodies, English and Arabic injection patterns against questions and uploads, stale version races, duplicate activation, rollback, failure isolation, restart and key rotation.
 - Injection controls include Unicode normalization, pattern rejection, plain text rendering, extractive answers and no autonomous actions. A filter can miss obfuscation or flag harmless text. Retrieved text may be erroneous or hostile. Review the cited page before acting. The model has no access to credentials or external tools.
 - Per-key SQLite files prevent cross-index search within this app. Keys are shared credentials with no per-person audit or SSO. A filesystem administrator can read both indexes. Local SQLite holds unencrypted text, versions and vectors. The browser keeps chat in memory only and each question is searched independently.
 - Limits include synchronous parsing in the server process, linear scoring, no OCR and finite representation length. The Docker memory cap and input checks reduce exposure but cannot isolate all untrusted PDFs. Keep loopback binding and use synthetic inputs. For a real deployment require identity management, hardened parsing workers, encryption, retention, rate limits and a larger independently labelled evaluation.
 - For a bad revision reactivate the prior version. For infrastructure recovery stop writes and snapshot the entire data volume, including SQLite sidecars. Restore with the matching revision into a separate location and check both identities and page references. Reindex before changing encoder weights. No live deployment, physical phone test or customer data.
+
+## PDF evaluation
+
+The [runner](../pdf_eval.py) submits actual [PDF files](../evaluation/pdf) to the API. Every page contains two passages. A fresh index holds all files of one set. The evaluator compares each extracted page with its ordered labels before retrieval and checks exact text, file, version, page and position. No file is synthesized from the expected answer during a test. Run `python pdf_eval.py --check` from the root.
+
+| Stage | Language | Correct citations / supported | Correct abstentions |
+|---|---|---:|---:|
+| First expanded run | Arabic | 33/36 | 18/18 |
+| First expanded run | English | 36/36 | 11/18 |
+| First follow-up | Arabic | 12/12 | 6/6 |
+| First follow-up | English | 11/12 | 6/6 |
+| Fresh final check | Arabic | 6/6 | 3/3 |
+| Fresh final check | English | 6/6 | 3/3 |
+
+[Raw runs](pdf-results.json) retain the errors. The final regression pass across all three sets per language verified 54/54 exact passages, 54/54 top hits, 54/54 citations and 27/27 refusals in each language. The expanded and follow-up sets informed fixes. Only the last two files were new after the final change. Short authored questions often reuse the wording of the documents. These numbers cannot predict performance on customer data.
+
+The old parser reversed some digits and split words in visual RTL text. The current path uses pypdf layout lines, detects positional forms, keeps identifiers and times intact and expands ligatures. Ambiguous direction fails closed. Contact fields, entity qualifiers and event boundaries help distinguish similar passages. A missed English end time in the follow-up motivated normalizing the short verb form. The refusal thresholds can still reject paraphrases.
+
+The synthetic PDFs were printed with Chromium using [Cairo](../evaluation/Cairo-OFL.txt) on a single-column layout. The 54 pages were rendered with Poppler for visual inspection. No OCR, arbitrary reading order, multi-column or table support is inferred. Archive and re-upload previously indexed PDFs after upgrading. Old active digests replay their original results.

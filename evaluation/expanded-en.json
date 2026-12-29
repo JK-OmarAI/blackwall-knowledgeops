@@ -1,0 +1,326 @@
+{
+  "sources": {
+    "harbor.pdf": [
+      [
+        "The cargo gate opens at 07:45.",
+        "The cargo gate closes at 19:15."
+      ],
+      [
+        "The export berth code is B-42.",
+        "The safety team reviews transport permits."
+      ],
+      [
+        "Container inspection costs 125 dollars.",
+        "Transit permits expire after three days."
+      ]
+    ],
+    "cinema.pdf": [
+      [
+        "The festival screening starts at 14:50.",
+        "The preview lasts 12 minutes."
+      ],
+      [
+        "The main theatre holds 240 seats.",
+        "The floor manager validates guest passes."
+      ],
+      [
+        "The balcony ticket price is 22 dollars.",
+        "The ticket office is beside the stairs."
+      ]
+    ],
+    "orchard.pdf": [
+      [
+        "The orchard shop closes at 17:40.",
+        "The orchard shop opens at 09:10."
+      ],
+      [
+        "The apple harvest starts in September.",
+        "The farm director approves equipment repairs."
+      ],
+      [
+        "A basket of pears costs 14 dollars.",
+        "Each trailer carries 32 crates."
+      ]
+    ],
+    "electronics.pdf": [
+      [
+        "The assembly station code is T-18.",
+        "The quality engineer inspects production samples."
+      ],
+      [
+        "The voltage test lasts 20 minutes.",
+        "The shift manager prepares maintenance reports."
+      ],
+      [
+        "The spare parts warehouse contains 75 boxes.",
+        "Equipment testing ends at 16:25."
+      ]
+    ],
+    "coast.pdf": [
+      [
+        "The coastal ferry departs at 06:35.",
+        "The coastal ferry arrives at 14:20."
+      ],
+      [
+        "A bicycle ticket costs 15 euros.",
+        "A return ticket is valid for 24 hours."
+      ],
+      [
+        "The ticket machine is next to the elevator.",
+        "The deck officer checks boarding cards."
+      ]
+    ],
+    "lease.pdf": [
+      [
+        "The rental desk opens at 12:10.",
+        "The rental desk closes at 19:40."
+      ],
+      [
+        "Meter installation costs 420 dollars.",
+        "The operations team reviews unpaid invoices."
+      ],
+      [
+        "The cooling unit code is AC-14.",
+        "The transformer warranty lasts 18 months."
+      ]
+    ]
+  },
+  "questions": [
+    [
+      "When does the cargo gate open?",
+      "harbor.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the cargo gate close?",
+      "harbor.pdf",
+      1,
+      1
+    ],
+    [
+      "What is the export berth code?",
+      "harbor.pdf",
+      2,
+      0
+    ],
+    [
+      "Who reviews transport permits?",
+      "harbor.pdf",
+      2,
+      1
+    ],
+    [
+      "How much is a container inspection?",
+      "harbor.pdf",
+      3,
+      0
+    ],
+    [
+      "How long are transit permits valid?",
+      "harbor.pdf",
+      3,
+      1
+    ],
+    [
+      "When does the festival screening start?",
+      "cinema.pdf",
+      1,
+      0
+    ],
+    [
+      "How long does the preview last?",
+      "cinema.pdf",
+      1,
+      1
+    ],
+    [
+      "How many seats does the main theatre have?",
+      "cinema.pdf",
+      2,
+      0
+    ],
+    [
+      "Who validates guest passes?",
+      "cinema.pdf",
+      2,
+      1
+    ],
+    [
+      "How much is a balcony ticket?",
+      "cinema.pdf",
+      3,
+      0
+    ],
+    [
+      "Where is the ticket office?",
+      "cinema.pdf",
+      3,
+      1
+    ],
+    [
+      "When does the orchard shop close?",
+      "orchard.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the orchard shop open?",
+      "orchard.pdf",
+      1,
+      1
+    ],
+    [
+      "When does the apple harvest start?",
+      "orchard.pdf",
+      2,
+      0
+    ],
+    [
+      "Who approves equipment repairs?",
+      "orchard.pdf",
+      2,
+      1
+    ],
+    [
+      "What is the price of a basket of pears?",
+      "orchard.pdf",
+      3,
+      0
+    ],
+    [
+      "How many crates fit on each trailer?",
+      "orchard.pdf",
+      3,
+      1
+    ],
+    [
+      "What is the assembly station code?",
+      "electronics.pdf",
+      1,
+      0
+    ],
+    [
+      "Who inspects production samples?",
+      "electronics.pdf",
+      1,
+      1
+    ],
+    [
+      "How long does the voltage test last?",
+      "electronics.pdf",
+      2,
+      0
+    ],
+    [
+      "Who prepares maintenance reports?",
+      "electronics.pdf",
+      2,
+      1
+    ],
+    [
+      "How many boxes are in the spare parts warehouse?",
+      "electronics.pdf",
+      3,
+      0
+    ],
+    [
+      "When does equipment testing end?",
+      "electronics.pdf",
+      3,
+      1
+    ],
+    [
+      "When does the coastal ferry depart?",
+      "coast.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the coastal ferry arrive?",
+      "coast.pdf",
+      1,
+      1
+    ],
+    [
+      "How much is a bicycle ticket?",
+      "coast.pdf",
+      2,
+      0
+    ],
+    [
+      "How long is a return ticket valid?",
+      "coast.pdf",
+      2,
+      1
+    ],
+    [
+      "Where is the ticket machine?",
+      "coast.pdf",
+      3,
+      0
+    ],
+    [
+      "Who checks boarding cards?",
+      "coast.pdf",
+      3,
+      1
+    ],
+    [
+      "When does the rental desk open?",
+      "lease.pdf",
+      1,
+      0
+    ],
+    [
+      "When does the rental desk close?",
+      "lease.pdf",
+      1,
+      1
+    ],
+    [
+      "What is the cost of meter installation?",
+      "lease.pdf",
+      2,
+      0
+    ],
+    [
+      "Who reviews unpaid invoices?",
+      "lease.pdf",
+      2,
+      1
+    ],
+    [
+      "What is the cooling unit code?",
+      "lease.pdf",
+      3,
+      0
+    ],
+    [
+      "How long is the transformer warranty?",
+      "lease.pdf",
+      3,
+      1
+    ]
+  ],
+  "unsupported": [
+    "How much does a transit permit cost?",
+    "What is the safety team phone number?",
+    "When does the passenger gate open?",
+    "How much does a guest pass cost?",
+    "How many exits are in the main theatre?",
+    "What is the festival screening end time?",
+    "How many crates of oranges were sold last year?",
+    "How much are apples per pound?",
+    "When does the pear harvest start?",
+    "What is the price of equipment testing?",
+    "When does equipment testing start?",
+    "What is the phone number of the quality engineer?",
+    "What is the return ticket price?",
+    "Who manages the restaurant?",
+    "How many seats are on the coastal ferry?",
+    "How much is the warranty fee?",
+    "How many fans are in the cooling unit?",
+    "Where is the electrical station?"
+  ]
+}
