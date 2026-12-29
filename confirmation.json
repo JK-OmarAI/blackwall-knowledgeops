@@ -1,0 +1,74 @@
+{
+  "corpus": {
+    "workshop.pdf": [
+      "Protective gloves are mandatory at the assembly bench.",
+      "The welding bay closes at 17:45 on working days.",
+      "Submit safety incidents to the shift leader."
+    ],
+    "freight.txt": [
+      "Overnight shipping costs 35 dollars per carton.",
+      "The loading area accommodates 12 vans.",
+      "The south entrance opens at 06:15."
+    ],
+    "guests.docx": [
+      "Visitors must sign in at the reception desk.",
+      "The visitor briefing lasts 25 minutes.",
+      "Guest access is restricted to the ground floor."
+    ]
+  },
+  "queries": [
+    [
+      "Where are protective gloves mandatory?",
+      "workshop.pdf",
+      1
+    ],
+    [
+      "When does the welding bay close?",
+      "workshop.pdf",
+      2
+    ],
+    [
+      "Who receives safety incidents?",
+      "workshop.pdf",
+      3
+    ],
+    [
+      "What is the overnight shipping price?",
+      "freight.txt",
+      1
+    ],
+    [
+      "How many vans fit in the loading area?",
+      "freight.txt",
+      2
+    ],
+    [
+      "When does the south entrance open?",
+      "freight.txt",
+      3
+    ],
+    [
+      "Where do visitors check in?",
+      "guests.docx",
+      1
+    ],
+    [
+      "How long is the visitor briefing?",
+      "guests.docx",
+      2
+    ],
+    [
+      "Which floor can guests access?",
+      "guests.docx",
+      3
+    ]
+  ],
+  "unanswerable": [
+    "Where is the nearest subway station?",
+    "How many cartons fit in a van?",
+    "Who is the head of finance?",
+    "How much does a guest badge cost?",
+    "What is the annual maintenance budget?",
+    "What is the lunch schedule?"
+  ]
+}

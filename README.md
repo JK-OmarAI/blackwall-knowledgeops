@@ -1,0 +1,86 @@
+# BLACKWALL KnowledgeOps
+
+[العربية](README.ar.md) · [Screen recording](docs/demo.mp4) · [Gallery](docs/gallery.md) · [Verification](docs/verification.md) · [CI](https://github.com/JK-OmarAI/blackwall-knowledgeops/actions)
+
+A private evidence desk for policy and operations teams. Upload text-based documents, ask a question, open the exact page and roll back a source revision. This **local extractive RAG** system constructs its answer by selecting a passage. It does not synthesize prose or execute instructions inside documents.
+
+Synthetic portfolio implementation for two pre-provisioned workspaces. English evaluation only. No hosted AI service, subscription or model API key.
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/mobile.png">
+  <img src="docs/desk.png" alt="KnowledgeOps · actual browser capture">
+</picture>
+
+## Start
+
+From a fresh checkout with Python 3.11 and Docker Compose v2, generate two independent keys once and build the image.
+
+```sh
+python scripts/setup.py
+docker compose up -d --build --wait
+```
+
+Open [localhost:8190](http://127.0.0.1:8190). Unlock with `TEAM_A_KEY` from the generated `.env`. Keep that file private. The first build downloads public packages and a pinned [Apache-2.0 MiniLM conversion](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9). [Setup](scripts/model.py) checks both hashes. Serving runs locally on the CPU.
+
+1. Add the three files in [examples](examples). Ask “What is the first response deadline for priority incidents?” The quoted answer links to page 2 of the service handbook.
+2. Try “What is the annual budget for training?” against these examples. The desk should abstain.
+3. Upload a changed file with the same name. In **Manage versions**, select the prior version or archive the current one. A newer upload must match the latest stored revision. The same active content reopens its existing receipt.
+4. Lock the desk and use `TEAM_B_KEY`. Its index starts empty. Never exchange the two slots when rotating credentials. Stop with `docker compose down` to retain the local volume.
+
+## Retrieval and citations
+
+The tokenizer supplies up to 256 tokens per segment. MiniLM builds 384-dimensional mean-pooled unit vectors. Hybrid score = 0.72 × cosine similarity + 0.28 × per-query maximum-normalized BM25. The desk returns three candidates separately from the answer. A score is not a probability. Weak similarity, missing lexical support, ambiguous ranks, unsupported numeric units and suspicious instructions can suppress an answer. [Decision logic](engine.py) is deterministic.
+
+PDF numbers are physical text-extraction pages. DOCX uses explicit manual page breaks, TXT uses form feed. An unpaginated document has one logical page. A citation identifies filename, version, page and segment. Text is whitespace-normalized. The detail panel shows the indexed text, not a facsimile. Scans require external OCR first. Long documents with dense tables, headers and wrapped paragraphs can split poorly.
+
+## Workflow
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/workflow-mobile.png">
+  <img src="docs/visual-architecture/workflow-dark.png" alt="Workflow and failure paths">
+</picture>
+
+[Diagram JSON](docs/visual-architecture/diagram.json) · [Source trace](docs/visual-architecture/SOURCES.md) · [Workflow SVG](docs/visual-architecture/workflow-dark.svg)
+
+## System architecture
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/architecture-mobile.png">
+  <img src="docs/visual-architecture/architecture.png" alt="System architecture">
+</picture>
+
+[Architecture SVG](docs/visual-architecture/architecture.svg) · [Mobile layouts and portfolio](docs/gallery.md)
+
+## API
+
+Use JSON and `Authorization: Bearer <workspace key>`. Never put the key in the URL. Each request derives the workspace from its credential.
+
+| Method | Body or result |
+|---|---|
+| GET `/api/sources` | Revisions with digest, page count, segment count and active flag. |
+| POST `/api/sources` | `{"name":"guide.txt","content":"<base64>","expected":0}`. Use the latest version number for an update. |
+| POST `/api/ask` | `{"question":"When does the desk open?"}` returns a quote or null, reason, candidates and optional citation. |
+| GET `/api/page?name=guide.txt&version=1&page=1` | Indexed text and segment numbers under the resolved identity. |
+| POST `/api/select` | `{"name":"guide.txt","expected":1,"version":0}`. Expected is the active version or 0. Target 0 archives. Positive targets reactivate. |
+
+On 409 reload source history before resubmitting. On 429 or 503 retry after backoff. A 422 requires a corrected source or input. Bounds are 3 MiB per file, 60 pages, 120,000 extracted characters, 350 segments per version and 15,000 retained segments per workspace.
+
+## Test and host-only run
+
+Activate a new Python 3.11 virtual environment. From repository root run
+
+```sh
+python -m pip install --only-binary=:all: -r requirements-test.txt
+python scripts/model.py
+python -m pip check
+ruff check .
+ruff format --check .
+node --check web/app.js
+python -m pytest -q
+python evaluate.py
+python evaluate.py confirmation.json
+```
+
+For host operation export the generated keys in the process environment and run `python -m uvicorn main:app --host 127.0.0.1 --port 8190 --no-access-log --ws none`. The default data folder is `data/`. Use `DATA_DIR` to isolate a separate instance.
+
+[Measured results, threat model and recovery](docs/verification.md) · [JSON metrics](docs/results.json) · [OFL fonts](web/fonts). BLACKWALL v1.1.0 · JK.

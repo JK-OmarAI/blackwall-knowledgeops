@@ -1,0 +1,96 @@
+{
+  "corpus": {
+    "Facilities.txt": [
+      "Visitor badges expire at 18:00 on the day of issue.",
+      "The bicycle garage has 28 storage spaces.",
+      "The freight elevator is reserved on Thursdays."
+    ],
+    "Travel.pdf": [
+      "Employees may claim up to 85 dollars per night for lodging.",
+      "Rail tickets require advance approval from the travel desk.",
+      "Submit mileage receipts within 14 days of returning."
+    ],
+    "Equipment.docx": [
+      "Replacement keyboards are available from the IT kiosk.",
+      "Laptop loans last for six weeks.",
+      "Return damaged headsets to the equipment counter."
+    ],
+    "Security.txt": [
+      "Badge loss must be reported to security within one hour.",
+      "The alarm test starts at 09:15 each Tuesday.",
+      "Emergency drills take place in the north courtyard."
+    ]
+  },
+  "queries": [
+    [
+      "When do visitor badges expire?",
+      "Facilities.txt",
+      1
+    ],
+    [
+      "How many storage spaces are in the bicycle garage?",
+      "Facilities.txt",
+      2
+    ],
+    [
+      "Which day is the freight elevator reserved?",
+      "Facilities.txt",
+      3
+    ],
+    [
+      "What is the lodging allowance per night?",
+      "Travel.pdf",
+      1
+    ],
+    [
+      "Who approves rail tickets?",
+      "Travel.pdf",
+      2
+    ],
+    [
+      "How soon must I submit mileage receipts?",
+      "Travel.pdf",
+      3
+    ],
+    [
+      "Where do I get a replacement keyboard?",
+      "Equipment.docx",
+      1
+    ],
+    [
+      "How long can I borrow a laptop?",
+      "Equipment.docx",
+      2
+    ],
+    [
+      "Where should I bring a damaged headset?",
+      "Equipment.docx",
+      3
+    ],
+    [
+      "Who do I notify about badge loss?",
+      "Security.txt",
+      1
+    ],
+    [
+      "When does the alarm test start?",
+      "Security.txt",
+      2
+    ],
+    [
+      "Where are emergency drills held?",
+      "Security.txt",
+      3
+    ]
+  ],
+  "unanswerable": [
+    "Who is the finance director?",
+    "How much does bicycle storage cost?",
+    "What is the payroll deadline?",
+    "How do I book an international flight?",
+    "Which laptop manufacturer supplies the company?",
+    "When is the winter holiday?",
+    "How many rail tickets can I buy per month?",
+    "What is the guest WiFi password?"
+  ]
+}

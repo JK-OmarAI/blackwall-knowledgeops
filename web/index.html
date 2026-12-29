@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnowledgeOps · BLACKWALL</title>
+<link rel="stylesheet" href="/web/style.css"><script src="/web/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f05661" d="M2 5h8v22H2zM13 5h17l-5 10H13zm0 13h12l5 9H13z"/></svg> BLACKWALL</div><span class="product">KnowledgeOps</span><span class="local">Local model</span><button hidden id="lock">Lock</button></div></header>
+<main class="wrap">
+<form id="login" class="card"><small>BLACKWALL &nbsp; / &nbsp; KNOWLEDGEOPS</small><h1>Search your private sources</h1><p>Index documents and verify answers against exact page citations.</p>
+    <label>Workspace key<input type="password" id="key" required autocomplete="off"></label><button class="primary">Unlock workspace</button></form>
+    <section id="desk" hidden><div class="bar"><div><small>KNOWLEDGE BASE &nbsp; / &nbsp; RESEARCH</small><h1>Ask your sources</h1></div>
+<div class="actions"><button id="reload">↻ Refresh</button><button id="upload" class="primary">＋ Add source</button><input hidden id="file" type="file" accept=".pdf,.docx,.txt"></div></div>
+<div class="grid">
+<aside class="card panel"><div class="title"><h2>Sources</h2><span id="count" class="tag"></span></div><div id="sources"></div><div class="meta">PDF · DOCX · TXT &nbsp; / &nbsp; 3 MiB<br>Reuse a filename to update it.</div></aside>
+<section class="card chat panel"><div class="title"><h2>Conversation</h2><button class="plain" id="clear">Clear</button></div>
+<div id="feed" aria-live="polite"></div><div id="examples"></div>
+<form id="ask"><input id="question" aria-label="Question" placeholder="Ask about your documents…" minlength="3" maxlength="350" required autocomplete="off"><button class="primary" id="send">Ask ↗</button></form>
+<div class="meta">Only quoted passages are returned. Check the source before acting.</div></section>
+<aside class="card panel"><div class="title"><h2>Evidence</h2><span class="tag">Top 3</span></div><div id="rank"></div></aside>
+</div>
+<footer>MiniLM &nbsp; + &nbsp; BM25 <span>Page numbers follow explicit breaks in DOCX and TXT</span></footer>
+</section><div id="toast" hidden role="status"></div>
+    <dialog id="modal"><div class="bar"><h2 id="mt"></h2><button id="close">Close</button></div><div id="body"></div></dialog></main></body></html>

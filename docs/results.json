@@ -1,0 +1,89 @@
+{
+  "initial": {
+    "retrieval": {
+      "lexical": {
+        "top1": 14,
+        "top3": 14,
+        "queries": 15
+      },
+      "semantic": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      },
+      "hybrid": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      }
+    },
+    "correct_citations": 14,
+    "answers_on_supported": 14,
+    "unsupported": 10,
+    "false_answers": [
+      "How many seats are in the conference room?"
+    ],
+    "misses": [
+      {
+        "question": "Who investigates missing packages?",
+        "result": null
+      }
+    ],
+    "abstained_correctly": 9
+  },
+  "regression": {
+    "retrieval": {
+      "lexical": {
+        "top1": 14,
+        "top3": 14,
+        "queries": 15
+      },
+      "semantic": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      },
+      "hybrid": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      }
+    },
+    "correct_citations": 14,
+    "answers_on_supported": 14,
+    "unsupported": 10,
+    "false_answers": [],
+    "misses": [
+      {
+        "question": "Who investigates missing packages?",
+        "result": null
+      }
+    ],
+    "abstained_correctly": 10
+  },
+  "independent_confirmation": {
+    "retrieval": {
+      "lexical": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      },
+      "semantic": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      },
+      "hybrid": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      }
+    },
+    "correct_citations": 9,
+    "answers_on_supported": 9,
+    "unsupported": 6,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 6
+  }
+}

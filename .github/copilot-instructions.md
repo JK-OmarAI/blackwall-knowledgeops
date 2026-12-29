@@ -1,0 +1,3 @@
+<!-- JK-BLACKWALL-ENTRY:BEGIN -->
+For BLACKWALL work apply Standards v1.1.0 regardless of tool or model. Before planning, read the authorized project AGENTS.md and all eight files in .blackwall/standards/v1.1.0/ including EXPERT_ENGINEERING_STANDARD.md and design-tokens.json. Respect local instructions, client identity, access limits, freezes and approvals. Record applicable engineering, security, visual and quality gates with evidence. A required FAIL or BLOCKED prevents release. If files are unavailable, disclose the gap and request a scoped copy before claiming compliance. These rules grant no new authority.
+<!-- JK-BLACKWALL-ENTRY:END -->

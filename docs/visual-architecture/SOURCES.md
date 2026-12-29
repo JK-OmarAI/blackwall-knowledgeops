@@ -1,0 +1,8 @@
+# Implementation trace
+
+[diagram.json](diagram.json) defines the dark workflow, architecture and social view. The mobile arrangement reads the same nodes vertically. Editable SVG and high-resolution PNG are included. Numeric references resolve from the repository root.
+
+1. [Boundary](../../guard.py) resolves the bearer key before API processing. [Database selection](../../main.py) derives from that identity, including version and page queries.
+2. [Read](../../parse.py) preserves PDF pages and explicit page separators. [Encoder](../../engine.py) verifies the MiniLM artifacts and embeds normalized text. [Index](../../main.py) checks a digest, revision and capacity inside a transaction. Unreadable files or flagged instructions do not replace the current source.
+3. [Retrieve](../../main.py) takes only active passages. [Search](../../engine.py) ranks using normalized BM25 and cosine similarity and withholds unsupported answers. A query has its own evidence snapshot.
+4. [Browser](../../web/app.js) opens the cited version, page and passage. Old versions remain accessible to their owner even after archival.

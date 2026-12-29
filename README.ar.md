@@ -1,0 +1,63 @@
+# BLACKWALL KnowledgeOps
+
+[English](README.md) · [فيديو فعلي](docs/demo.mp4) · [الصور](docs/gallery.md) · [نتائج الاختبار](docs/verification.md) · [CI](https://github.com/JK-OmarAI/blackwall-knowledgeops/actions)
+
+نظام بحث محلي في سياسات العمل والمستندات. يجمع البحث بالكلمات مع تشابه المعنى عبر MiniLM، ويعرض المقطع الداعم ورقم الصفحة والإصدار. إذا كان الدليل ضعيفًا يمتنع عن الإجابة. يعتمد على استخراج المقطع نفسه، ولا يحتاج إلى خدمة ذكاء اصطناعي مدفوعة.
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/mobile.png">
+  <img src="docs/desk.png" alt="KnowledgeOps · واجهة العرض الفعلية">
+</picture>
+
+## التشغيل والتجربة
+
+استخدم Python 3.11 وDocker Compose v2 من جذر المشروع. أمر الإعداد ينشئ مفتاحين عشوائيين مرة واحدة ولا يستبدل ملفًا موجودًا.
+
+```sh
+python scripts/setup.py
+docker compose up -d --build --wait
+```
+
+افتح [الواجهة](http://127.0.0.1:8190) واستخدم `TEAM_A_KEY` من ملف `.env` المحلي. لا ترفع المفاتيح. يحتاج البناء الأول للإنترنت لتنزيل الحزم وملفي النموذج والتحقق من بصمتيهما. الاستدلال محلي.
+
+1. أضف ملفات [الأمثلة](examples) واحدًا تلو الآخر. اسأل بالإنجليزية `What is the first response deadline for priority incidents?` وافتح رابط الصفحة الثانية للتحقق من مهلة الثلاثين دقيقة.
+2. اسأل عن ميزانية التدريب السنوية. لا تتضمن الأمثلة هذه المعلومة.
+3. أعد رفع ملف معدّل بالاسم نفسه. تعرض إدارة الإصدارات سجل التحديث وتسمح بإعادة تنشيط إصدار سابق أو أرشفة المصدر. النسخ القديمة تظل متاحة لصاحب مساحة العمل.
+4. اضغط Lock ثم استخدم `TEAM_B_KEY` للتحقق من استقلال الفهرس الثاني. لكل مفتاح موقع ثابت، فلا تبدّل الموقعين عند تدوير المفاتيح.
+5. للإيقاف مع الاحتفاظ بالبيانات شغّل `docker compose down`. لا تحذف وحدة التخزين عند التحديث.
+
+ترقيم PDF يتبع صفحات الملف، أما DOCX وTXT فيعتمدان على فواصل الصفحات الصريحة. لا يجري OCR للصور. الحد الأقصى ٣ ميبيبايت و٦٠ صفحة للملف. يدعم هذا العرض مساحتين محليتين. الأسئلة والواجهة ومجموعة القياس بالإنجليزية. لم نقس جودة العربية ولا ندّعي جاهزية مؤسسة حقيقية.
+
+## تدفق العمل
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/workflow-mobile.png">
+  <img src="docs/visual-architecture/workflow-dark.png" alt="مراحل العمل ومسارات الخطأ">
+</picture>
+
+[Diagram JSON](docs/visual-architecture/diagram.json) · [Source trace](docs/visual-architecture/SOURCES.md) · [Workflow SVG](docs/visual-architecture/workflow-dark.svg)
+
+## معمارية النظام
+
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/architecture-mobile.png">
+  <img src="docs/visual-architecture/architecture.png" alt="معمارية النظام">
+</picture>
+
+[Architecture SVG](docs/visual-architecture/architecture.svg) · [Mobile layouts and portfolio](docs/gallery.md)
+
+## الاختبارات
+
+شغّل التالي داخل بيئة Python 3.11 معزولة. راجع [نتائج القياس](docs/results.json) و[حدود الأمان وخطوات الاسترجاع](docs/verification.md). لا تستخدم مستندات حساسة قبل تفعيل هوية مؤسسية وتشفير وتدقيق وعزل المعالجة.
+
+```sh
+python -m pip install --only-binary=:all: -r requirements-test.txt
+python scripts/model.py
+python -m pip check
+ruff check .
+ruff format --check .
+node --check web/app.js
+python -m pytest -q
+python evaluate.py
+python evaluate.py confirmation.json
+```

@@ -1,0 +1,10 @@
+*
+!main.py
+!guard.py
+!requirements.txt
+!web/
+!web/**
+!parse.py
+!engine.py
+!scripts/model.py
+!scripts/

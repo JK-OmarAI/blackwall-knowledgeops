@@ -1,0 +1,193 @@
+{
+  "title": "BLACKWALL KnowledgeOps",
+  "visibility": "Public",
+  "context": "SYNTHETIC DEMO",
+  "summary": "Only active versions in the selected workspace can support an answer. Open the citation to inspect the page.",
+  "references": {
+    "1": "guard.py",
+    "2": "main.py",
+    "3": "parse.py",
+    "4": "engine.py",
+    "5": "web/app.js"
+  },
+  "flow": [
+    {
+      "icon": "lock",
+      "label": "Authenticate",
+      "detail": "Resolve key",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "icon": "book",
+      "label": "Index pages",
+      "detail": "Local vectors",
+      "sources": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "icon": "search",
+      "label": "Rank text",
+      "detail": "BM25 + MiniLM",
+      "sources": [
+        "4"
+      ]
+    },
+    {
+      "icon": "shield",
+      "label": "Cite passage",
+      "detail": "Page and version",
+      "sources": [
+        "2",
+        "5"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "icon": "lock",
+      "label": "Deny",
+      "detail": "No lookup",
+      "sources": [
+        "1"
+      ],
+      "condition": "Invalid key",
+      "parent": 0
+    },
+    {
+      "icon": "alert",
+      "label": "Reject",
+      "detail": "Keep old index",
+      "sources": [
+        "2",
+        "4"
+      ],
+      "condition": "Unsafe text",
+      "parent": 1
+    },
+    {
+      "icon": "review",
+      "label": "Abstain",
+      "detail": "No answer",
+      "sources": [
+        "4"
+      ],
+      "condition": "No evidence",
+      "parent": 2
+    },
+    {
+      "icon": "book",
+      "label": "Read page",
+      "detail": "Highlight quote",
+      "sources": [
+        "2",
+        "5"
+      ],
+      "condition": "Open citation",
+      "parent": 3
+    }
+  ],
+  "routes": [],
+  "architecture": [
+    {
+      "name": "Source updates",
+      "nodes": [
+        {
+          "icon": "book",
+          "label": "File parser",
+          "detail": "Text by page",
+          "sources": [
+            "3"
+          ]
+        },
+        {
+          "icon": "code",
+          "label": "MiniLM",
+          "detail": "Local ONNX",
+          "sources": [
+            "4"
+          ]
+        },
+        {
+          "icon": "db",
+          "label": "SQLite",
+          "detail": "Per-user index",
+          "sources": [
+            "2"
+          ]
+        }
+      ],
+      "note": "A transaction activates one revision. Older passages stay available for citation checks."
+    },
+    {
+      "name": "Questions",
+      "nodes": [
+        {
+          "icon": "lock",
+          "label": "Bearer key",
+          "detail": "Select database",
+          "sources": [
+            "1"
+          ]
+        },
+        {
+          "icon": "search",
+          "label": "Hybrid search",
+          "detail": "Rank active text",
+          "sources": [
+            "2",
+            "4"
+          ]
+        },
+        {
+          "icon": "shield",
+          "label": "Evidence rules",
+          "detail": "Quote or abstain",
+          "sources": [
+            "4",
+            "5"
+          ]
+        }
+      ],
+      "note": "No external model calls or document-controlled actions."
+    }
+  ],
+  "social": {
+    "icon": "search",
+    "title": [
+      "Where is",
+      "the evidence?"
+    ],
+    "items": [
+      {
+        "icon": "lock",
+        "label": "Isolate users",
+        "detail": "Separate local indexes.",
+        "sources": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "icon": "search",
+        "label": "Rank evidence",
+        "detail": "Combine text and meaning.",
+        "sources": [
+          "4"
+        ]
+      },
+      {
+        "icon": "book",
+        "label": "Check the page",
+        "detail": "Inspect the exact passage.",
+        "sources": [
+          "5"
+        ]
+      }
+    ]
+  }
+}

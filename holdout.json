@@ -1,0 +1,118 @@
+{
+  "corpus": {
+    "dispatch.pdf": [
+      "The parcel collection counter closes at 16:30 on Fridays.",
+      "A shipment above 40 kilograms requires a forklift.",
+      "Lost parcels are investigated by the logistics supervisor."
+    ],
+    "access.docx": [
+      "Temporary entry permits are valid for 48 hours.",
+      "New staff collect their access cards from reception.",
+      "A locked account is restored by the identity team."
+    ],
+    "benefits.txt": [
+      "Employees receive an annual training budget of 600 dollars.",
+      "Parents can request flexible hours from their line manager.",
+      "The wellness allowance covers swimming lessons."
+    ],
+    "office.pdf": [
+      "The quiet room is located on the third floor.",
+      "The cafeteria serves breakfast until 10:30.",
+      "Conference room bookings are limited to 90 minutes."
+    ],
+    "purchasing.txt": [
+      "A purchase request over 2000 dollars needs a director signature.",
+      "Vendor registration takes four business days.",
+      "Procurement disputes go to the commercial lead."
+    ]
+  },
+  "queries": [
+    [
+      "When does the parcel counter close on Friday?",
+      "dispatch.pdf",
+      1
+    ],
+    [
+      "What equipment is required above 40 kilograms?",
+      "dispatch.pdf",
+      2
+    ],
+    [
+      "Who investigates missing packages?",
+      "dispatch.pdf",
+      3
+    ],
+    [
+      "How long is a temporary entry permit valid?",
+      "access.docx",
+      1
+    ],
+    [
+      "Where can new staff pick up access cards?",
+      "access.docx",
+      2
+    ],
+    [
+      "Who can restore a locked account?",
+      "access.docx",
+      3
+    ],
+    [
+      "What is the yearly training budget?",
+      "benefits.txt",
+      1
+    ],
+    [
+      "Who should parents ask about flexible hours?",
+      "benefits.txt",
+      2
+    ],
+    [
+      "Are swimming lessons covered by wellness benefits?",
+      "benefits.txt",
+      3
+    ],
+    [
+      "Where is the quiet room?",
+      "office.pdf",
+      1
+    ],
+    [
+      "When does breakfast service end?",
+      "office.pdf",
+      2
+    ],
+    [
+      "How long can I book a conference room?",
+      "office.pdf",
+      3
+    ],
+    [
+      "Who signs a purchase request over 2000 dollars?",
+      "purchasing.txt",
+      1
+    ],
+    [
+      "How long does vendor registration take?",
+      "purchasing.txt",
+      2
+    ],
+    [
+      "Who handles procurement disputes?",
+      "purchasing.txt",
+      3
+    ]
+  ],
+  "unanswerable": [
+    "What is the luggage insurance fee?",
+    "When are quarterly taxes filed?",
+    "How much does breakfast cost?",
+    "Do staff get free parking?",
+    "What is the phone number of reception?",
+    "How much is the wellness allowance?",
+    "Who repairs the elevators?",
+    "How many seats are in the conference room?",
+    "Which software is used for payroll?",
+    "What time does the gym open?"
+  ]
+}

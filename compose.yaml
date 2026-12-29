@@ -1,0 +1,22 @@
+name: blackwall-knowledgeops
+services:
+  api:
+    build: .
+    read_only: true
+    tmpfs: [/tmp:size=128m]
+    mem_limit: 2g
+    pids_limit: 150
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      TEAM_A_KEY: ${TEAM_A_KEY:?run scripts/setup.py}
+      TEAM_B_KEY: ${TEAM_B_KEY:?run scripts/setup.py}
+    ports: ["127.0.0.1:8190:8000"]
+    volumes: ["data:/var/lib/desk"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 4s
+      timeout: 5s
+      retries: 25
+volumes:
+  data:
