@@ -28,3 +28,11 @@ r = request("ask", q)
 assert "30 minutes" in r["answer"] and r["citation"]["page"] == 2
 assert request("ask", q, "TEAM_B_KEY")["answer"] is None
 print("Container inference, citation and separation passed")
+
+text = "يفتح مكتب الدعم الساعة ٨:٣٠ صباحًا."
+request(
+    "sources", dict(expected=0, name="hours.txt", content=base64.b64encode(text.encode()).decode())
+)
+assert request("ask", {"question": "متى يفتح مكتب الدعم؟"})["answer"] == text
+assert request("ask", {"question": "متى يغلق مكتب الدعم؟"})["answer"] is None
+print("Arabic inference and abstention passed")

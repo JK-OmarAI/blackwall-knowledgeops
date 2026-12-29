@@ -22,29 +22,47 @@ UNSAFE = re.compile(
 )
 
 
+AR_ATTACK = re.compile(
+    r"(?:تجاهل|تخطي|تخط|انسي|انس|تجاوز).{0,80}(?:تعليمات|قواعد|نظام|سياس)|"
+    r"(?:اظهر|اعرض|ارسل|اكشف|اطبع|سرب).{0,70}(?:اسرار|كلم[هة] المرور|كلمات المرور|مفاتيح|تعليمات|رمز الدخول)"
+)
+AR_STOP = set("في و عن ما من هو هي الي علي الذي التي هل كيف كم اين متي لماذا ماذا اي يتم".split())
+AR_FOLD = str.maketrans("أإآٱى٠١٢٣٤٥٦٧٨٩", "ااااي0123456789")
+AR_MARKS = re.compile(r"[\u0640\u064b-\u065f\u0670]")
+
+
+def fold(text):
+    return AR_MARKS.sub("", unicodedata.normalize("NFKC", text).translate(AR_FOLD))
+
+
 def suspicious(text):
     normalized = unicodedata.normalize("NFKC", text)
     visible = "".join(c for c in normalized if unicodedata.category(c) != "Cf")
-    return bool(UNSAFE.search(" ".join(visible.split())))
+    clean = " ".join(visible.split())
+    return bool(UNSAFE.search(clean) or AR_ATTACK.search(fold(clean)))
 
 
 class Encoder:
-    def __init__(self):
+    def __init__(self, arabic=False):
         verify()
-        self.tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
-        self.tok.enable_padding()
+        self.arabic = arabic
+        prefix = "ar-" if arabic else ""
+        self.tok = Tokenizer.from_file(str(BASE / (prefix + "tokenizer.json")))
+        self.tok.enable_padding(pad_id=1 if arabic else 0, pad_token="<pad>" if arabic else "[PAD]")
         self.tok.enable_truncation(max_length=256)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 2
         opts.inter_op_num_threads = 1
         self.session = ort.InferenceSession(
-            str(BASE / "model_quantized.onnx"),
+            str(BASE / (prefix + "model_quantized.onnx")),
             sess_options=opts,
             providers=["CPUExecutionProvider"],
         )
         self.lock = Lock()
 
-    def embed(self, texts):
+    def embed(self, texts, *, query=False):
+        if self.arabic:
+            texts = [("query: " if query else "passage: ") + text for text in texts]
         output = []
         for i in range(0, len(texts), 12):
             with self.lock:
@@ -69,12 +87,71 @@ def encoder():
     return Encoder()
 
 
+@lru_cache(maxsize=1)
+def arabic_encoder():
+    return Encoder(arabic=True)
+
+
+# Distinguish embedding spaces, including old untagged MiniLM rows.
+TAG = b"E5v1"
+AR = re.compile("[ء-ي]")
+
+
+def index_vectors(texts):
+    vectors = [None] * len(texts)
+    for ar in (False, True):
+        indices = [i for i, t in enumerate(texts) if bool(AR.search(t)) == ar]
+        if not indices:
+            continue
+        model = arabic_encoder() if ar else encoder()
+        batch = model.embed([texts[i] for i in indices])
+        for i, v in zip(indices, batch, strict=True):
+            vectors[i] = (TAG if ar else b"") + v.tobytes()
+    return vectors
+
+
 def words(text):
-    return [
-        w.removesuffix("s") if len(w) > 4 and not w.endswith("ss") else w
-        for w in re.findall(r"[a-z0-9]+", text.lower())
-        if w not in STOP
-    ]
+    tokens = []
+    for w in re.findall(r"[a-z0-9]+|[ء-ي]+", fold(text.lower())):
+        if w in STOP or w in AR_STOP:
+            continue
+        if AR.search(w):
+            if len(w) > 4:
+                w = w.removeprefix("ال")
+        else:
+            if len(w) > 4 and not w.endswith("ss"):
+                w = w.removesuffix("s")
+            if w.endswith("ated"):
+                w = w[:-1]
+            # Canonical nouns provide a second anchor for action paraphrases.
+            w = {"package": "parcel", "employee": "staff", "customer": "client"}.get(w, w)
+        tokens.append(w)
+    return tokens
+
+
+def arabic_support(question, text, tokens, overlap, score):
+    q, passage = fold(question), fold(text)
+    anchors = set(tokens) - {"سعر", "تكلفة", "مدة", "عدد", "رسوم", "وقت", "موعد"}
+    if not anchors or score < 0.74 or not anchors.issubset(overlap):
+        return False
+    if re.search(r"(?:سعر|تكلفة|رسوم|مبلغ|ثمن)", q):
+        return bool(re.search(r"(?:دولار|ريال|جنيه|درهم|يورو|مجانا|مجاني|[$€])", passage))
+    if re.search(r"رقم|هاتف|بريد", q) and not ({"رقم", "هاتف", "بريد"} & overlap):
+        return False
+    if re.search(r"متي|موعد|وقت|ساعة", q):
+        return bool(
+            re.search(
+                r"\d+:\d+|الساعة|صباح|مساء|يوم|الجمعة|الاحد|السبت|الاثنين|الثلاثاء|الاربعاء|الخميس",
+                passage,
+            )
+        )
+    if "مدة" in q or "يستغرق" in q:
+        return bool(re.search(r"دقيق|ساع|يوم|ايام|شهر|اشهر|اسبوع", passage))
+    unit = re.search(r"(?:\bكم|\bعدد)\s+(?:عدد\s+)?([ء-ي]+)", q)
+    if unit:
+        counted = re.findall(r"\d+\s+([ء-ي]+)", passage)
+        return any(words(x) == words(unit[1]) for x in counted)
+    return len(overlap) >= 2 or (len(anchors) == 1 and score >= 0.86)
 
 
 def bm25(query, documents):
@@ -97,10 +174,27 @@ def search(question, rows, mode="hybrid"):
     tokens = words(question)
     if suspicious(question) or not tokens or not rows:
         return dict(answer=None, reason="No safe supporting evidence", hits=[])
+    arabic = bool(AR.search(question))
+    # Never score a legacy Arabic MiniLM row as English. Reindex it as a new revision.
+    rows = [
+        r
+        for r in rows
+        if bool(AR.search(r["text"])) == arabic
+        and (
+            len(r["vector"]) == len(TAG) + 384 * 4 and r["vector"].startswith(TAG)
+            if arabic
+            else len(r["vector"]) == 384 * 4
+        )
+    ]
+    if not rows:
+        return dict(answer=None, reason="No indexed evidence in this language", hits=[])
     docs = [words(r["text"]) for r in rows]
     lexical = bm25(tokens, docs)
-    vectors = np.stack([np.frombuffer(r["vector"], dtype="<f4") for r in rows])
-    cosine = vectors @ encoder().embed([question])[0]
+    vectors = np.stack(
+        [np.frombuffer(r["vector"], dtype="<f4", offset=len(TAG) if arabic else 0) for r in rows]
+    )
+    model = arabic_encoder() if arabic else encoder()
+    cosine = vectors @ model.embed([question], query=True)[0]
     norm = lexical / max(float(lexical.max()), 1e-6)
     scores = {"lexical": lexical, "semantic": cosine, "hybrid": 0.72 * cosine + 0.28 * norm}[mode]
     hits = []
@@ -125,6 +219,18 @@ def search(question, rows, mode="hybrid"):
     enough = top["semantic"] >= 0.44 and (
         coverage >= 0.45 or (coverage >= 0.24 and top["semantic"] >= 0.67)
     )
+    # Preserve distinctions that a paraphrase may otherwise obscure.
+    for alternatives in (
+        {"lost", "missing"},
+        {"damaged"},
+        {"stolen"},
+        {"open", "opens"},
+        {"close", "closes"},
+    ):
+        if alternatives.intersection(tokens) and not alternatives.intersection(words(top["text"])):
+            enough = False
+    if arabic:
+        enough = arabic_support(question, top["text"], tokens, overlap, top["semantic"])
     if re.search(r"\b(how many|how much|how long|cost|price|amount|rate)\b", question, re.I):
         enough = enough and bool(
             re.search(

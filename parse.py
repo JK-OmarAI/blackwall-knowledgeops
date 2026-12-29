@@ -50,7 +50,7 @@ def read(name, data):
             raise ValueError
         # Separate uppercase display headings without assuming a vendor or a fixed page title.
         page = re.sub(r"(?m)^([A-Z0-9 ./&_-]{4,100})\n", r"\1\n\n", page)
-        for sentence in re.split(r"(?<=[.?!])\s+|\n\s*\n", page):
+        for sentence in re.split(r"(?<=[.?!؟])\s+|\n\s*\n", page):
             sentence = " ".join(sentence.split())
             while sentence:
                 end = len(sentence) if len(sentence) <= 600 else sentence.rfind(" ", 0, 600)

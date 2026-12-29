@@ -1,0 +1,94 @@
+{
+  "corpus": {
+    "museum.pdf": [
+      "The sculpture gallery opens at 09:15.",
+      "The archivist approves requests for research access.",
+      "The audio guide rental costs 8 dollars.",
+      "The east courtyard holds 60 guests."
+    ],
+    "bike.docx": [
+      "Bicycle inspections take 45 minutes.",
+      "Report a stolen bicycle to the campus patrol.",
+      "The repair kiosk sits beside the library.",
+      "Replacement helmets cost 18 dollars."
+    ],
+    "press.txt": [
+      "The editor reviews draft headlines.",
+      "The print room closes at 22:00.",
+      "The studio stores 25 microphones.",
+      "The press briefing takes place on Monday."
+    ]
+  },
+  "queries": [
+    [
+      "When does the sculpture gallery open?",
+      "museum.pdf",
+      1
+    ],
+    [
+      "Who approves research access requests?",
+      "museum.pdf",
+      2
+    ],
+    [
+      "How much does audio guide rental cost?",
+      "museum.pdf",
+      3
+    ],
+    [
+      "How many guests fit in the east courtyard?",
+      "museum.pdf",
+      4
+    ],
+    [
+      "How long do bicycle inspections take?",
+      "bike.docx",
+      1
+    ],
+    [
+      "Who handles stolen bicycle reports?",
+      "bike.docx",
+      2
+    ],
+    [
+      "Where is the repair kiosk?",
+      "bike.docx",
+      3
+    ],
+    [
+      "What is the price of a replacement helmet?",
+      "bike.docx",
+      4
+    ],
+    [
+      "Who reviews draft headlines?",
+      "press.txt",
+      1
+    ],
+    [
+      "When does the print room close?",
+      "press.txt",
+      2
+    ],
+    [
+      "How many microphones does the studio store?",
+      "press.txt",
+      3
+    ],
+    [
+      "When is the press briefing?",
+      "press.txt",
+      4
+    ]
+  ],
+  "unanswerable": [
+    "How much does a bicycle inspection cost?",
+    "How many chairs are in the east courtyard?",
+    "What is the price of gallery admission?",
+    "Who pays the electricity bill?",
+    "How many printers are in the print room?",
+    "What is the phone number of the editor?",
+    "Which flights arrive tomorrow?",
+    "How much does the studio cost to rent?"
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "before": {
+    "retrieval": {
+      "lexical": {
+        "top1": 14,
+        "top3": 14,
+        "queries": 15
+      },
+      "semantic": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      },
+      "hybrid": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      }
+    },
+    "correct_citations": 14,
+    "answers_on_supported": 14,
+    "unsupported": 10,
+    "false_answers": [],
+    "misses": [
+      {
+        "question": "Who investigates missing packages?",
+        "result": null
+      }
+    ],
+    "abstained_correctly": 10
+  },
+  "first-ar": {
+    "retrieval": {
+      "lexical": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "semantic": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "hybrid": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      }
+    },
+    "correct_citations": 12,
+    "answers_on_supported": 12,
+    "unsupported": 8,
+    "false_answers": [
+      "متى يغلق فرع الميناء؟",
+      "من يراجع طلبات الإجازة؟"
+    ],
+    "misses": [],
+    "abstained_correctly": 6
+  },
+  "first-en": {
+    "retrieval": {
+      "lexical": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "semantic": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "hybrid": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      }
+    },
+    "correct_citations": 12,
+    "answers_on_supported": 12,
+    "unsupported": 8,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 8
+  },
+  "holdout": {
+    "retrieval": {
+      "lexical": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      },
+      "semantic": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      },
+      "hybrid": {
+        "top1": 15,
+        "top3": 15,
+        "queries": 15
+      }
+    },
+    "correct_citations": 15,
+    "answers_on_supported": 15,
+    "unsupported": 10,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 10
+  },
+  "confirmation": {
+    "retrieval": {
+      "lexical": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      },
+      "semantic": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      },
+      "hybrid": {
+        "top1": 9,
+        "top3": 9,
+        "queries": 9
+      }
+    },
+    "correct_citations": 9,
+    "answers_on_supported": 9,
+    "unsupported": 6,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 6
+  },
+  "test-en": {
+    "retrieval": {
+      "lexical": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "semantic": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "hybrid": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      }
+    },
+    "correct_citations": 12,
+    "answers_on_supported": 12,
+    "unsupported": 8,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 8
+  },
+  "test-ar": {
+    "retrieval": {
+      "lexical": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "semantic": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      },
+      "hybrid": {
+        "top1": 12,
+        "top3": 12,
+        "queries": 12
+      }
+    },
+    "correct_citations": 12,
+    "answers_on_supported": 12,
+    "unsupported": 8,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 8
+  },
+  "audit-en": {
+    "retrieval": {
+      "lexical": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      },
+      "semantic": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      },
+      "hybrid": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      }
+    },
+    "correct_citations": 6,
+    "answers_on_supported": 6,
+    "unsupported": 4,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 4
+  },
+  "audit-ar": {
+    "retrieval": {
+      "lexical": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      },
+      "semantic": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      },
+      "hybrid": {
+        "top1": 6,
+        "top3": 6,
+        "queries": 6
+      }
+    },
+    "correct_citations": 6,
+    "answers_on_supported": 6,
+    "unsupported": 4,
+    "false_answers": [],
+    "misses": [],
+    "abstained_correctly": 4
+  }
+}

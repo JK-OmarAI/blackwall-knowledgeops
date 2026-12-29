@@ -1,4 +1,4 @@
-"""Fetch two pinned, non-executable model artifacts. Run once during setup."""
+"""Fetch pinned, non-executable model artifacts. Run once during setup."""
 
 import hashlib
 import urllib.request
@@ -16,13 +16,32 @@ FILES = {
 }
 
 
+E5 = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+MINILM = f"https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/{REV}"
+ARABIC = {
+    "tokenizer.json": (
+        "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        17082730,
+    ),
+    "onnx/model_quantized.onnx": (
+        "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        118308185,
+    ),
+}
+
+
 def verify(fetch=False):
-    for name, (digest, size) in FILES.items():
-        path = BASE / Path(name).name
+    for url, files, prefix in ((MINILM, FILES, ""), (E5, ARABIC, "ar-")):
+        verify_files(url, files, prefix, fetch)
+
+
+def verify_files(base, files, prefix, fetch):
+    for name, (digest, size) in files.items():
+        path = BASE / (prefix + Path(name).name)
         if fetch and not path.exists():
             BASE.mkdir(exist_ok=True)
-            url = f"https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/{REV}/{name}"
-            with urllib.request.urlopen(url, timeout=75) as r:
+            url = f"{base}/{name}"
+            with urllib.request.urlopen(url, timeout=240) as r:
                 data = r.read(size + 1)
             if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError("Untrusted model response")

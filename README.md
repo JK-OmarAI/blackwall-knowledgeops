@@ -4,7 +4,7 @@
 
 A private evidence desk for policy and operations teams. Upload text-based documents, ask a question, open the exact page and roll back a source revision. This **local extractive RAG** system constructs its answer by selecting a passage. It does not synthesize prose or execute instructions inside documents.
 
-Synthetic portfolio implementation for two pre-provisioned workspaces. English evaluation only. No hosted AI service, subscription or model API key.
+Synthetic portfolio implementation for two pre-provisioned workspaces. English and Arabic retrieval with [separate evaluations](docs/bilingual-results.json). No hosted AI service, subscription or model API key.
 
 <picture>
   <source media="(max-width: 950px)" srcset="docs/mobile.png">
@@ -20,7 +20,7 @@ python scripts/setup.py
 docker compose up -d --build --wait
 ```
 
-Open [localhost:8190](http://127.0.0.1:8190). Unlock with `TEAM_A_KEY` from the generated `.env`. Keep that file private. The first build downloads public packages and a pinned [Apache-2.0 MiniLM conversion](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9). [Setup](scripts/model.py) checks both hashes. Serving runs locally on the CPU.
+Open [localhost:8190](http://127.0.0.1:8190). Unlock with `TEAM_A_KEY` from the generated `.env`. Keep that file private. The first build downloads public packages and a pinned [Apache-2.0 MiniLM conversion](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9). The build also loads [multilingual E5 small](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78) for Arabic. [Setup](scripts/model.py) verifies all four SHA-256 hashes. Allow about 159 MB for model assets. Serving runs locally on the CPU.
 
 1. Add the three files in [examples](examples). Ask “What is the first response deadline for priority incidents?” The quoted answer links to page 2 of the service handbook.
 2. Try “What is the annual budget for training?” against these examples. The desk should abstain.
@@ -29,7 +29,7 @@ Open [localhost:8190](http://127.0.0.1:8190). Unlock with `TEAM_A_KEY` from the 
 
 ## Retrieval and citations
 
-The tokenizer supplies up to 256 tokens per segment. MiniLM builds 384-dimensional mean-pooled unit vectors. Hybrid score = 0.72 × cosine similarity + 0.28 × per-query maximum-normalized BM25. The desk returns three candidates separately from the answer. A score is not a probability. Weak similarity, missing lexical support, ambiguous ranks, unsupported numeric units and suspicious instructions can suppress an answer. [Decision logic](engine.py) is deterministic.
+The tokenizer supplies up to 256 tokens per segment. Both encoders build 384-dimensional mean-pooled unit vectors. Hybrid score = 0.72 × cosine similarity + 0.28 × per-query maximum-normalized BM25. The desk returns three candidates separately from the answer. A score is not a probability. Weak similarity, missing lexical support, ambiguous ranks, unsupported numeric units and suspicious instructions can suppress an answer. [Decision logic](engine.py) is deterministic.
 
 PDF numbers are physical text-extraction pages. DOCX uses explicit manual page breaks, TXT uses form feed. An unpaginated document has one logical page. A citation identifies filename, version, page and segment. Text is whitespace-normalized. The detail panel shows the indexed text, not a facsimile. Scans require external OCR first. Long documents with dense tables, headers and wrapped paragraphs can split poorly.
 
@@ -65,6 +65,12 @@ Use JSON and `Authorization: Bearer <workspace key>`. Never put the key in the U
 
 On 409 reload source history before resubmitting. On 429 or 503 retry after backoff. A 422 requires a corrected source or input. Bounds are 3 MiB per file, 60 pages, 120,000 extracted characters, 350 segments per version and 15,000 retained segments per workspace.
 
+## Language and upgrades
+
+A passage with Arabic letters uses multilingual E5 with passage and query prefixes. Other passages use MiniLM. BM25 normalizes Arabic diacritics, digit forms and common letter variants. The answer preserves the indexed text. Match question and source language. A mixed passage is routed to Arabic. No translation or cross-language retrieval is assumed. The interface uses automatic text direction.
+
+Run the model setup again or rebuild the container. Existing English vectors remain usable. Archive old Arabic sources and upload the original files again using their latest revision numbers. Old untagged Arabic vectors are excluded from retrieval. An active digest replay cannot rebuild them. Keep a backup of the original volume and use it with the prior release for rollback.
+
 ## Test and host-only run
 
 Activate a new Python 3.11 virtual environment. From repository root run
@@ -79,6 +85,7 @@ node --check web/app.js
 python -m pytest -q
 python evaluate.py
 python evaluate.py confirmation.json
+python evaluate.py --check
 ```
 
 For host operation export the generated keys in the process environment and run `python -m uvicorn main:app --host 127.0.0.1 --port 8190 --no-access-log --ws none`. The default data folder is `data/`. Use `DATA_DIR` to isolate a separate instance.

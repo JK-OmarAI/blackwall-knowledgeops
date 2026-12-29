@@ -103,7 +103,7 @@ def index(body: Source, request: Request):
         if engine.suspicious(name + " " + " ".join(t for _, t in parts)):
             raise HTTPException(422, "Potential instruction injection. Review source offline.")
         try:
-            vectors = engine.encoder().embed([t for _, t in parts])
+            vectors = engine.index_vectors([t for _, t in parts])
         except Exception:
             raise HTTPException(503, "Encoder unavailable. Index unchanged.") from None
         rev = body.expected + 1
@@ -124,7 +124,7 @@ def index(body: Source, request: Request):
             c.executemany(
                 "INSERT INTO chunks VALUES(?,?,?,?,?,?)",
                 [
-                    (name, rev, i, page, text, vec.tobytes())
+                    (name, rev, i, page, text, vec)
                     for i, ((page, text), vec) in enumerate(zip(parts, vectors, strict=True), 1)
                 ],
             )

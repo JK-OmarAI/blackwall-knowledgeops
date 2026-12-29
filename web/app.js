@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
 function node(tag,text,cls=''){
- const n=document.createElement(tag); n.textContent=text; n.className=cls;return n
+ const n=document.createElement(tag); n.textContent=text; if(/[ء-ي]/.test(text)) n.dir=/\.(txt|pdf|docx)\b/i.test(text)&&tag!=='blockquote'?'ltr':'auto'; n.className=cls;return n
 }
 let key='',busy=false,timer;
 function note(message){
@@ -91,7 +91,7 @@ async function evidence(h){
  const box=dialog('Indexed page');
  box.append(node('p',label(h),'mono'));
  for(const row of lines){
-  const p=node('p','');p.append(node(row.position===h.section?'mark':'span',row.text));box.append(p)
+  const p=node('p','');p.dir='auto';p.append(node(row.position===h.section?'mark':'span',row.text));box.append(p)
  }
 }
 async function ask(question){

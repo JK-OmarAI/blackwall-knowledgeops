@@ -17,11 +17,8 @@ jobs:
       - run: python -m pip check && node --check web/app.js && ruff check . && ruff format --check .
       - run: python scripts/model.py
       - run: python -m pytest -q
-      - name: Evaluation and regression floors
-        run: |
-          python evaluate.py | tee /tmp/metrics.json
-          python -c "import json; m=json.load(open('/tmp/metrics.json')); assert m['retrieval']['hybrid']['top1']>=14 and m['correct_citations']>=13 and m['abstained_correctly']>=9"
-          python evaluate.py confirmation.json
+      - name: Bilingual retrieval, citation and abstention checks
+        run: python evaluate.py --check
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 15

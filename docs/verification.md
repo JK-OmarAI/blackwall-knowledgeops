@@ -1,8 +1,8 @@
 # Evidence and limits
 
-Local Python 3.11, CPU-only ONNX, synthetic English documents. Use the commands in [the README](../README.md). [Raw counts](results.json) include failures. The cases are authored in this project. They do not constitute external certification or a customer accuracy estimate.
+Local Python 3.11, CPU-only ONNX, synthetic English and Arabic documents. Use the commands in [the README](../README.md). [Raw counts](results.json) include failures. The cases are authored in this project. They do not constitute external certification or a customer accuracy estimate.
 
-## Measurement
+## Earlier English baseline
 
 [Development examples](../examples) use service and returns material. During development, [evaluation.json](../evaluation.json) exposed a heading merged with PDF text and a currency question answered with a storage count. It became a regression set. Its numbers are excluded from the results below.
 
@@ -16,9 +16,25 @@ Local Python 3.11, CPU-only ONNX, synthetic English documents. Use the commands 
 
 The first run cited booking duration for an unsupported seat count. A count now requires a matching unit. This conservative rule also rejects some valid paraphrases and multiword units. The first set became regression data after that change. The question about missing packages still retrieved the right passage but failed the evidence check. [confirmation.json](../confirmation.json) was created separately after the fix, without changing the algorithm again. The small samples show no measured hybrid advantage over semantic alone.
 
+## Bilingual evaluation
+
+Run `python evaluate.py --check` to create a separate temporary index per set. [Raw results](bilingual-results.json) preserve the initial errors. The earlier results above are historical.
+
+| Synthetic set | Hybrid top 1 | Exact citations / supported | Correct refusals |
+|---|---:|---:|---:|
+| English holdout after repair | 15/15 | 15/15 | 10/10 |
+| English confirmation rerun | 9/9 | 9/9 | 6/6 |
+| [New English](../test-en.json) | 12/12 | 12/12 | 8/8 |
+| [New Arabic](../test-ar.json) first run | 12/12 | 12/12 | 6/8 |
+| Arabic regression after stricter matching | 12/12 | 12/12 | 8/8 |
+| [Fresh Arabic](../audit-ar.json) | 6/6 | 6/6 | 4/4 |
+| [Fresh English](../audit-en.json) | 6/6 | 6/6 | 4/4 |
+
+The lost parcels query had no lexical match. Canonical nouns and verb inflections restore two anchors while checking for a different parcel condition. In Arabic the first rule accepted opening hours for closing time and exception requests for leave requests. All Arabic content anchors must now match. This may over-abstain on synonyms and inflected words. The last two sets were created after the fixes. These are small, self-authored probes. English includes PDF, DOCX and TXT. Arabic uses DOCX and TXT. Arabic PDF extraction, dialect coverage and mixed-language questions are unmeasured.
+
 ## Verification and security
 
-- 20 local tests cover all three loaders, citation-to-page lookup, blocked input, invalid archives, user isolation across a shared filename, oversized bodies, six injection patterns against questions and uploads, stale version races, duplicate activation, rollback, failure isolation, restart and key rotation.
+- 25 local tests cover all three loaders, citation-to-page lookup, blocked input, invalid archives, user isolation across a shared filename, oversized bodies, English and Arabic injection patterns against questions and uploads, stale version races, duplicate activation, rollback, failure isolation, restart and key rotation.
 - Injection controls include Unicode normalization, pattern rejection, plain text rendering, extractive answers and no autonomous actions. A filter can miss obfuscation or flag harmless text. Retrieved text may be erroneous or hostile. Review the cited page before acting. The model has no access to credentials or external tools.
 - Per-key SQLite files prevent cross-index search within this app. Keys are shared credentials with no per-person audit or SSO. A filesystem administrator can read both indexes. Local SQLite holds unencrypted text, versions and vectors. The browser keeps chat in memory only and each question is searched independently.
 - Limits include synchronous parsing in the server process, linear scoring, no OCR and finite representation length. The Docker memory cap and input checks reduce exposure but cannot isolate all untrusted PDFs. Keep loopback binding and use synthetic inputs. For a real deployment require identity management, hardened parsing workers, encryption, retention, rate limits and a larger independently labelled evaluation.

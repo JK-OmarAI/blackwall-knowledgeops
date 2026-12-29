@@ -24,7 +24,7 @@ class Strict(BaseModel):
 
 
 class Upload(Strict):
-    name: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9 _.-]{0,75}\.[A-Za-z0-9]{3,4}$")
+    name: str = Field(pattern=r"^[A-Za-z0-9ء-ي][A-Za-z0-9ء-ي _.-]{0,75}\.[A-Za-z0-9]{3,4}$")
     content: str
 
     def decode(self):

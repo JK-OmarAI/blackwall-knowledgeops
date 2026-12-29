@@ -1,0 +1,52 @@
+{
+  "corpus": {
+    "volunteers.txt": [
+      "The volunteer coordinator approves shift swaps.",
+      "The welcome booth opens at 06:20.",
+      "Lunch vouchers cost 12 dollars."
+    ],
+    "reading.pdf": [
+      "The reading club meets every Tuesday.",
+      "The main hall seats 120 readers.",
+      "The librarian manages the fiction shelf."
+    ]
+  },
+  "queries": [
+    [
+      "Who approves shift swaps?",
+      "volunteers.txt",
+      1
+    ],
+    [
+      "When does the welcome booth open?",
+      "volunteers.txt",
+      2
+    ],
+    [
+      "What is the price of lunch vouchers?",
+      "volunteers.txt",
+      3
+    ],
+    [
+      "When does the reading club meet?",
+      "reading.pdf",
+      1
+    ],
+    [
+      "How many readers fit in the main hall?",
+      "reading.pdf",
+      2
+    ],
+    [
+      "Who manages the fiction shelf?",
+      "reading.pdf",
+      3
+    ]
+  ],
+  "unanswerable": [
+    "When does the welcome booth close?",
+    "What is the cost of joining the reading club?",
+    "How many screens are in the main hall?",
+    "Where is the airport?"
+  ]
+}
