@@ -12,3 +12,9 @@ Arabic PDF inputs use `pdf_text` and `arabic_line` in [parse.py](../../parse.py)
 The PDF reader routes pages without text to the [offline OCR process](../../ocr_worker.py). A failed, oversized or uncertain scan follows the unreadable-document branch before indexing. The successful path stores OCR attribution per version and page. [Test](../../scan_eval.py).
 
 [Scan routing](scan-routing.svg) supplements the English text path. parse.isolated invokes parse.py for native extraction and ocr_worker.py for scans. main.py rejects ambiguous revisions before indexing. web/app.js opens the numbered review dialog. engine.py routes embeddings by script. The accepted path stores source, version and physical pages.
+
+## Narrow screens
+
+The README selects a vertical diagram up to 950 CSS pixels. The editable SVGs below follow the same service boundaries. Render each at 3× with a browser using the SVG viewBox. Keep the desktop version above that breakpoint.
+
+[scan-routing](scan-routing-mobile.svg)

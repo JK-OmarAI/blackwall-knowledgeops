@@ -98,4 +98,7 @@ For host operation export the generated keys in the process environment and run 
 
 [OCR architecture](docs/visual-architecture/scan-routing.svg) · [Measured limitations](docs/verification.md#scan-review-v2). A rejected upload now identifies uncertain physical pages in the review dialog when recognition completes. Compare with the original, then resubmit a corrected PDF under the same filename. No partial index or server-side retention of the rejected scan. Run `python challenge.py --check` with local models installed. The earlier Arabic omission now triggers review. On [12 new synthetic pages](docs/verification.md#coverage-check), four matched exactly and eight needed review, including all six Arabic pages. Check the source before acting on an answer.
 
-![OCR review](docs/visual-architecture/scan-routing.png)
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/scan-routing-mobile.png">
+  <img src="docs/visual-architecture/scan-routing.png" alt="OCR review">
+</picture>

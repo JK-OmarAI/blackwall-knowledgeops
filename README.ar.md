@@ -70,4 +70,7 @@ python pdf_eval.py --check
 
 [خريطة القراءة](docs/visual-architecture/scan-routing.svg) · [نتائج كل ملف](docs/challenge.json). تعرض نافذة المراجعة أرقام الصفحات غير المؤكدة عند اكتمال القراءة. قارنها بالأصل ثم ارفع نسخة أوضح بالاسم نفسه. لا يُفهرس جزء من إصدار مرفوض. شغّل `python challenge.py --check` بعد تثبيت النماذج. أصبحت الصفحة العربية التي فقدت سطرًا تُحال إلى المراجعة. في [اختبار جديد من 12 صفحة اصطناعية](docs/verification.md#coverage-check) طابقت أربع صفحات النص الكامل وأُحيلت ثمانٍ للمراجعة، بينها الصفحات العربية الست. راجع الأصل قبل اتخاذ قرار.
 
-![مراجعة القراءة](docs/visual-architecture/scan-routing.png)
+<picture>
+  <source media="(max-width: 950px)" srcset="docs/visual-architecture/scan-routing-mobile.png">
+  <img src="docs/visual-architecture/scan-routing.png" alt="مراجعة القراءة">
+</picture>
