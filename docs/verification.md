@@ -77,3 +77,39 @@ One failed page rejects the revision. This includes blank pages, uncertain recog
 Calibration included an Arabic word misread with an angle bracket on campus page 2. The release rejects such a reading and retries eligible isolated lines. The first six files informed changes. Only clinic.pdf and cinema.pdf were generated after that change, with two supported queries and one unsupported query per language. The other six are regression evidence. The small controlled set does not estimate performance on real scans.
 
 Separate stress inputs are outside those totals. The three-page scan-nature.pdf includes Arabic-Indic times that were misread during development. Its revision is rejected for review. The English scan-planets.pdf exercises multi-line text and mixed native/scan page ordering. Portrait forms, tables, blur, skew and handwriting need separate evaluation.
+
+## Scan review V2
+
+Historical comparison through b6187e0. See [the coverage check](#coverage-check) for the current candidate.
+
+[Outcome by file](challenge.json) compares the same image-only PDFs against 2e2fba0 and the candidate. Each page contains two synthetic lines. Match means exact text after joining normalized whitespace. Review is separate from a correct reading. The bundles reuse the individual pages and do not inflate totals.
+
+| Single-page PDFs | Exact before / after | Incorrect accepted before / after | Review before / after |
+|---|---|---|---|
+| Challenge Arabic | 1 / 1 | 2 / 0 | 3 / 5 |
+| Challenge English | 3 / 3 | 1 / 0 | 2 / 3 |
+| Separate Arabic | 0 / 0 | 1 / 1 | 3 / 3 |
+| Separate English | 3 / 3 | 1 / 0 | 0 / 1 |
+
+[evaluation/challenge](../evaluation/challenge) was frozen before comparison, then used to calibrate contrast. Cases 0–5 cover clear type, 1.25 px blur, mixed numerals or identifiers, +2° rotation, −3° with 2.4 px blur and mixed codes. [Confirmation](../evaluation/confirmation) was generated separately after the last rule change. Its cases cover clear type, 2.6 px blur, mixed identifiers and −2.5° rotation. Both use a Chromium raster at 2x with Arial and synthetic JPEG PDFs. The secondary set is small. In particular the Arabic ar0 text was accepted incorrectly by both revisions. This does not establish general OCR accuracy. No model weights changed.
+
+The original eight-file regression still scored 28 exact pages and citations, with 16 correct refusals. Both new six-page bundles were held. The two four-page confirmation bundles were held, including one English bundle previously accepted with an error. Numbering is physical and starts at one. A timeout or parser failure may require whole-document review. No review queue stores the upload.
+
+The API runs the native PDF reader and OCR in separate, restricted-environment processes with 45 seconds per stage, a 3 MiB input cap and Linux CPU and address-space limits. A low grayscale range (under 175) or inconsistent multi-line reading at 95% scale triggers review. Two readings can agree on a mistake. Process separation is not an OS security sandbox. Windows lacks the Linux resource ceilings. For hostile inputs use a dedicated unprivileged, network-denied worker/container without workspace mounts, with independent memory and CPU quotas. This deployment boundary was not tested. Existing digests replay existing results. To re-evaluate, archive and re-upload the affected file. Roll back the application to 2e2fba0, retaining each workspace database.
+
+Windows regression run on 2026-12-30 passed 34 Python tests against a baseline of 31. The new challenge check compares observed statuses to the recorded file, including the remaining wrong reading. Passing that check does not imply perfect recognition.
+
+## Coverage check
+
+A two-line Arabic PDF returned only the first line with high word confidence. Agreement at two scales did not help because the worker treated its output as a single line. The new worker checks the original raster after every accepted reading, including a crop retry. It compares nonempty text lines against distinct horizontal foreground bands at least three pixels high, ignoring a near-solid rule touching the top edge. If more bands are present than recognized lines, review the whole revision. The old index stays active. This language-independent signal can overflag graphics or separated marks. Touching lines, faint text and wrong words on a complete line can still evade it.
+
+Run **python challenge.py --check** after local model setup. [Paired results](challenge.json) preserve prior values and add the gate results. A wrong acceptance now fails the check even if recorded. OCR depends on the platform and model files. Investigate any difference before changing the expected results.
+
+| Synthetic single pages | Exact b6187e0 → now | Incorrect accepted | Review |
+|---|---|---|---|
+| Prior challenge, 12 | 4 → 4 | 0 → 0 | 8 → 8 |
+| Former confirmation, 8 | 3 → 3 | 1 → 0 | 4 → 5 |
+| New Arabic, 6 | 0 → 0 | 1 → 0 | 5 → 6 |
+| New English, 6 | 4 → 4 | 0 → 0 | 2 → 2 |
+
+The former confirmation case is a regression test now. It did not count as independent evidence for this fix. [New fixtures](../evaluation/independent) were created after the worker was frozen. None of the lines occur in the two prior groups. New two- and three-line documents use 34 px Arial, Chromium 2× raster and grayscale JPEG PDFs, including blur, rotations, identifiers and numerals. Both revisions used the same bytes. Bundles reuse the singles and are excluded from the counts. All six bundles required review. No training, lookup of fixture names or access to the answer key occurs in the worker. The change improves omission detection with more manual work, without increasing exact recognitions. No general accuracy claim follows. No schema change. Reverting to b6187e0 removes this additional check. Recheck existing OCR citations against originals.

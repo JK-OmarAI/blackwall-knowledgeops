@@ -101,10 +101,14 @@ def index(body: Source, request: Request):
         try:
             scanned = []
             pages, parts = read(name, raw, scanned=scanned)
-        except ScanReview:
-            raise HTTPException(
-                422, "Scan requires manual review or fewer pages. Index unchanged."
-            ) from None
+        except ScanReview as exc:
+            pages = ", ".join(map(str, exc.pages))
+            detail = (
+                "Scan requires manual review on pages " + pages + ". Index unchanged."
+                if pages
+                else "PDF requires manual review. Check the file and the eight-scan limit. Index unchanged."
+            )
+            raise HTTPException(422, detail) from None
         except Exception:
             raise HTTPException(422, "Unsupported, oversized or unreadable source") from None
         if engine.suspicious(name + " " + " ".join(t for _, t in parts)):

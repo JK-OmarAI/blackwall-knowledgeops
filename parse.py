@@ -13,10 +13,10 @@ from pathlib import Path
 from defusedxml import ElementTree as ET
 from pypdf import PdfReader
 
-from guard import validate_zip
-
 
 def docx(stream):
+    from guard import validate_zip
+
     validate_zip(stream)
     with zipfile.ZipFile(stream) as z:
         root = ET.fromstring(z.read("word/document.xml"))
@@ -82,11 +82,15 @@ def pdf_text(page):
 class ScanReview(ValueError):
     """A whole revision must be reviewed when any scanned page is uncertain."""
 
+    def __init__(self, pages=()):
+        self.pages = tuple(pages)
+        super().__init__("Manual review required")
 
-def recognize(data, indexes, count):
-    if len(indexes) > 8:
-        raise ScanReview
-    worker = Path(__file__).resolve().with_name("ocr_worker.py")
+
+def isolated(worker, data, *args):
+    if len(data) > 3 * 1024**2:
+        raise ValueError
+    worker = Path(__file__).resolve().with_name(worker)
     env = {
         k: v
         for k, v in os.environ.items()
@@ -101,7 +105,7 @@ def recognize(data, indexes, count):
         options.update(creationflags=subprocess.CREATE_NO_WINDOW, startupinfo=startup)
     try:
         proc = subprocess.run(
-            [sys.executable, "-I", "-B", str(worker), json.dumps(indexes), str(count)],
+            [sys.executable, "-I", "-B", str(worker), *args],
             cwd=worker.parent,
             env=env,
             input=data,
@@ -111,26 +115,59 @@ def recognize(data, indexes, count):
             timeout=45,
             **options,
         )
-        texts = json.loads(proc.stdout)
-        if (
-            not isinstance(texts, list)
-            or len(texts) != len(indexes)
-            or not all(isinstance(s, str) and s.strip() for s in texts)
-        ):
-            raise ScanReview
-        return texts
+        if len(proc.stdout) > 2 * 1024**2:
+            raise ValueError
+        return json.loads(proc.stdout)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         raise ScanReview from exc
+
+
+def recognize(data, indexes, count):
+    if not 1 <= len(indexes) <= 8:
+        raise ScanReview
+    numbers = tuple(i + 1 for i in indexes)
+    try:
+        texts = isolated("ocr_worker.py", data, json.dumps(indexes), str(count))
+    except ScanReview as exc:
+        raise ScanReview(numbers) from exc
+    if not isinstance(texts, list) or len(texts) != len(indexes):
+        raise ScanReview(numbers)
+    missing = [
+        n
+        for n, t in zip(numbers, texts, strict=True)
+        if not isinstance(t, str) or not t.strip() or len(t) > 15000
+    ]
+    if missing:
+        raise ScanReview(missing)
+    return texts
+
+
+def native_pages(data):
+    pdf = PdfReader(io.BytesIO(data), strict=True)
+    if pdf.is_encrypted or not 1 <= len(pdf.pages) <= 60:
+        raise ValueError
+    pages = []
+    total = 0
+    for page in pdf.pages:
+        text = pdf_text(page)
+        total += len(text)
+        if total > 120000:
+            raise ValueError
+        pages.append(text)
+    return pages
 
 
 def read(name, data, *, scanned=None):
     ext = name.rsplit(".", 1)[1].lower()
     stream = io.BytesIO(data)
     if ext == "pdf" and data.startswith(b"%PDF-"):
-        pdf = PdfReader(stream, strict=True)
-        if pdf.is_encrypted or len(pdf.pages) > 60:
+        pages = isolated("parse.py", data)
+        if (
+            not isinstance(pages, list)
+            or not 1 <= len(pages) <= 60
+            or not all(isinstance(t, str) for t in pages)
+        ):
             raise ValueError
-        pages = [pdf_text(page) for page in pdf.pages]
         missing = [i for i, text in enumerate(pages) if not text.strip()]
         if missing:
             for i, text in zip(missing, recognize(data, missing, len(pages)), strict=True):
@@ -162,3 +199,15 @@ def read(name, data, *, scanned=None):
     if not 1 <= len(result) <= 350:
         raise ValueError
     return len(pages), result
+
+
+if __name__ == "__main__":
+    if sys.platform == "linux":
+        import resource
+
+        resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3))
+        resource.setrlimit(resource.RLIMIT_CPU, (40, 42))
+    raw = sys.stdin.buffer.read(3 * 1024**2 + 1)
+    if len(raw) > 3 * 1024**2:
+        sys.exit(2)
+    print(json.dumps(native_pages(raw), ensure_ascii=True))

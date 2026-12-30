@@ -70,7 +70,16 @@ async function load(){
 }
 async function submit(files){
  const file=files[0],expected=docs.find(d=>d.name===file.name.toLowerCase())?.version||0;
- const result=await api('sources',{...await encoded(file),expected});
+ let result;
+ try { result=await api('sources',{...await encoded(file),expected}) }
+ catch(error){
+   if(!error.message.includes('manual review')) throw error;
+   const box=dialog('Review the PDF');
+   box.append(node('h3',file.name),node('p',error.message,'warn'),
+     node('p','Compare the affected pages with the original. Upload a clearer revision under the same name.'));
+   el('close').focus();
+   return;
+ }
  await load();note(result.replayed?'Already indexed as '+result.name:'Indexed '+result.name+' · v'+result.version)
 }
 function manage(name,versions,current){
