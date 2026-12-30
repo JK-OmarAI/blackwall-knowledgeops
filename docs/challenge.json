@@ -217,5 +217,297 @@
         2
       ]
     }
+  },
+  "gate-challenge": {
+    "ar0.pdf": {
+      "status": "exact"
+    },
+    "ar1.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar2.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar3.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar5.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "en0.pdf": {
+      "status": "exact"
+    },
+    "en1.pdf": {
+      "status": "exact"
+    },
+    "en2.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en3.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en5.pdf": {
+      "status": "exact"
+    },
+    "en-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "gate-confirmation": {
+    "ar0.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar1.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar2.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar3.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "en0.pdf": {
+      "status": "exact"
+    },
+    "en1.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en2.pdf": {
+      "status": "exact"
+    },
+    "en3.pdf": {
+      "status": "exact"
+    },
+    "en-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        2
+      ]
+    }
+  },
+  "independent-b6187e0": {
+    "ar0.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar1.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar2.pdf": {
+      "status": "incorrect"
+    },
+    "ar3.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar5.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    "en0.pdf": {
+      "status": "exact"
+    },
+    "en1.pdf": {
+      "status": "exact"
+    },
+    "en2.pdf": {
+      "status": "exact"
+    },
+    "en3.pdf": {
+      "status": "exact"
+    },
+    "en4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en5.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        5,
+        6
+      ]
+    }
+  },
+  "gate-independent": {
+    "ar0.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar1.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar2.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar3.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar5.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "ar-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "en0.pdf": {
+      "status": "exact"
+    },
+    "en1.pdf": {
+      "status": "exact"
+    },
+    "en2.pdf": {
+      "status": "exact"
+    },
+    "en3.pdf": {
+      "status": "exact"
+    },
+    "en4.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en5.pdf": {
+      "status": "review",
+      "pages": [
+        1
+      ]
+    },
+    "en-bundle.pdf": {
+      "status": "review",
+      "pages": [
+        5,
+        6
+      ]
+    }
   }
 }

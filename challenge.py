@@ -36,10 +36,15 @@ def measure(root=ROOT):
 
 
 if __name__ == "__main__":
-    results = {"challenge": measure(), "confirm-v2": measure(ROOT.parent / "confirmation")}
+    results = {
+        "gate-" + name: measure(ROOT.parent / name)
+        for name in ("challenge", "confirmation", "independent")
+    }
     print(json.dumps(results, indent=2))
     if "--check" in sys.argv:
         recorded = json.loads((ROOT.parents[1] / "docs/challenge.json").read_bytes())
         for name, cases in results.items():
+            if any(case["status"] == "incorrect" for case in cases.values()):
+                raise SystemExit("Incorrect OCR accepted. Hold this revision.")
             if cases != recorded[name]:
                 raise SystemExit("OCR changed. Inspect the readings and review decisions.")

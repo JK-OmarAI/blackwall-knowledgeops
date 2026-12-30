@@ -354,3 +354,41 @@ def test_invalid_worker_response(monkeypatch):
     with pytest.raises(parse.ScanReview) as err:
         parse.recognize(b"abc", [1], 2)
     assert err.value.pages == (2,)
+
+
+def test_omitted_line_is_not_indexed(client):
+    # A confident first line does not establish that the rest of a scan was read.
+    import json
+
+    root = Path("evaluation/confirmation")
+    expected = json.loads((root / "truth.json").read_bytes())["ar"][0]
+    raw = (root / "ar0.pdf").read_bytes()
+    from parse import ScanReview, read
+
+    try:
+        _, parts = read("two-lines.pdf", raw)
+    except ScanReview as exc:
+        assert exc.pages == (1,)
+        result = upload(client, "two-lines.pdf", raw)
+        assert result.status_code == 422
+        assert client.get("/api/sources").json() == []
+    else:
+        assert " ".join(text for _, text in parts) == " ".join(expected)
+
+
+@pytest.mark.parametrize("count", [2, 3, 5])
+def test_coverage_uses_pixels_independently_of_language(count):
+    from PIL import Image, ImageDraw
+
+    from ocr_worker import missing_lines
+
+    image = Image.new("L", (360, 240), 255)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 359, 3), fill=0)
+    for line in range(count):
+        y = 28 + 40 * line
+        for x in range(20, 240, 20):
+            draw.rectangle((x, y, x + 8, y + 13), fill=25)
+    for word in ("sample", "مثال"):
+        assert missing_lines(image, (word + "\n") * (count - 1))
+        assert not missing_lines(image, (word + "\n") * count)

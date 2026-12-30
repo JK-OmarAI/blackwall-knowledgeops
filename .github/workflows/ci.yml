@@ -23,6 +23,8 @@ jobs:
         run: python pdf_eval.py --check
       - name: Image-only Arabic and English PDFs
         run: python scan_eval.py --check
+      - name: Multi-line coverage and sealed OCR regression
+        run: python challenge.py --check
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 15
