@@ -93,3 +93,7 @@ python scan_eval.py --check
 For host operation export the generated keys in the process environment and run `python -m uvicorn main:app --host 127.0.0.1 --port 8190 --no-access-log --ws none`. The default data folder is `data/`. Use `DATA_DIR` to isolate a separate instance.
 
 [Measured results, threat model and recovery](docs/verification.md) · [JSON metrics](docs/results.json) · [OFL fonts](web/fonts). BLACKWALL v1.1.0 · JK.
+
+## Scan review
+
+[OCR architecture](docs/visual-architecture/scan-routing.svg) · [Measured limitations](docs/verification.md#scan-review-v2). A rejected upload now identifies uncertain physical pages in the review dialog when recognition completes. Compare with the original, then resubmit a corrected PDF under the same filename. No partial index or server-side retention of the rejected scan. Run `python challenge.py --check` with local models installed. **One incorrect Arabic reading still passed on the separate challenge.** Check the source before acting on an answer.

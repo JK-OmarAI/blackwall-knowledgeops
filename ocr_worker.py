@@ -77,7 +77,22 @@ def recognize(raw, indexes, expected_pages):
                 raise ValueError
             scale = min(3, 2350 / max(w, h))
             image = render(page, scale)
+            # A low-contrast raster can yield the same plausible error twice.
+            low, high = image.getextrema()
+            if high - low < 175:
+                result.append(None)
+                page.close()
+                continue
             text = attempt(api, image, tess.PSM.AUTO)
+            if text and "\n" in text:
+                # Require an second render at a different scale for multi-line readings.
+                # A disagreement cannot fall through to the single-line rescue.
+                with tess.PyTessBaseAPI(path=str(model), lang="ara+eng") as check:
+                    other = attempt(check, render(page, scale * 0.95), tess.PSM.AUTO)
+                if not other or text.split() != other.split():
+                    result.append(None)
+                    page.close()
+                    continue
             if not text:
                 # Retry only a single isolated text line. Never use a line crop
                 # as a substitute for a page of paragraphs.
@@ -93,8 +108,7 @@ def recognize(raw, indexes, expected_pages):
                         text = attempt(retry if mode != tess.PSM.RAW_LINE else api, candidate, mode)
                         if text:
                             break
-            if not text:
-                raise ValueError
+            # Preserve positional nulls. Never commit a partial revision.
             result.append(text)
             page.close()
     doc.close()

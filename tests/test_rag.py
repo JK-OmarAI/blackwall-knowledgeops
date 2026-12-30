@@ -308,3 +308,49 @@ def test_scanned_injection_and_limit(client, monkeypatch):
     response = upload(client, "unsafe.pdf", raw)
     assert response.status_code == 422 and "injection" in response.json()["detail"]
     assert client.get("/api/sources").json() == []
+
+
+def test_page_review_is_atomic(client):
+    from io import BytesIO
+
+    from pypdf import PdfReader, PdfWriter
+
+    prior = Path("examples/service-handbook.pdf").read_bytes()
+    assert upload(client, "same.pdf", prior).status_code == 200
+    w = PdfWriter()
+    w.add_page(PdfReader(BytesIO(prior)).pages[0])
+    w.add_blank_page(width=300, height=180)
+    w.add_page(PdfReader("evaluation/scans/scan-planets.pdf").pages[0])
+    w.add_blank_page(width=300, height=180)
+    data = BytesIO()
+    w.write(data)
+    res = upload(client, "same.pdf", data.getvalue(), 1)
+    assert res.status_code == 422 and "2, 4" in res.json()["detail"]
+    assert client.get("/api/sources").json()[0]["version"] == 1
+    assert client.get("/api/sources", headers=client.other).json() == []
+
+
+def test_pdf_text_is_not_extracted_in_server(monkeypatch, client):
+    import parse
+
+    def fail(*args):
+        pytest.fail("native PDF parsing in server")
+
+    monkeypatch.setattr(parse, "pdf_text", fail)
+    assert (
+        upload(client, "clean.pdf", Path("examples/service-handbook.pdf").read_bytes()).status_code
+        == 200
+    )
+
+
+def test_invalid_worker_response(monkeypatch):
+    from types import SimpleNamespace
+
+    import parse
+
+    monkeypatch.setattr(
+        parse.subprocess, "run", lambda *a, **kw: SimpleNamespace(stdout=b'{"review":[999]}')
+    )
+    with pytest.raises(parse.ScanReview) as err:
+        parse.recognize(b"abc", [1], 2)
+    assert err.value.pages == (2,)
